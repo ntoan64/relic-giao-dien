@@ -6,13 +6,63 @@ Relic là một máy ghi âm dạng thẻ đi kèm phần mềm: ghi lại cuộ
 
 Repo này chỉ chứa **phần giao diện**, chạy bằng dữ liệu mẫu. Bạn mở lên là xem được ngay, không cần tài khoản, không cần thẻ.
 
+## Các màn hình
+
+### Trang giới thiệu sản phẩm
+
+Trang đầu tiên khách nhìn thấy: khẩu hiệu, hình máy, các phần giải thích Relic làm được gì, bảng giá, hỗ trợ. Có bản tiếng Việt và tiếng Anh, thanh menu thả xuống và ô tìm kiếm.
+
 ![Trang giới thiệu](docs/anh/trang-chu.png)
 
-| Web app, màn Hôm nay | Web app, một bản ghi |
-|---|---|
-| ![Hôm nay](docs/anh/web-hom-nay.png) | ![Bản ghi](docs/anh/web-ban-ghi.png) |
+### Trang máy Relic
 
-<img src="docs/anh/web-dien-thoai.png" alt="Web app trên điện thoại" width="260">
+Giới thiệu chiếc thẻ ghi âm: hình dáng, cách dùng, thông số.
+
+![Máy Relic](docs/anh/may-relic.png)
+
+### Action: việc cần làm
+
+Màn chính của web app. Việc và lời nhắc được rút ra từ lời nói, chia theo Quá hạn, Hôm nay, Sắp tới. Mỗi việc có giờ hẹn, ai giao cho ai, và câu gốc trong bản ghi để biết việc đó từ đâu ra. Bấm vòng tròn để đánh dấu xong, thêm việc hoặc lời nhắc bằng tay ở góc phải.
+
+![Action](docs/anh/web-action.png)
+
+### Record: danh sách bản ghi
+
+Mọi bản ghi theo ngày, kèm giờ và độ dài. Lọc theo thư mục ở cột trái, tìm theo tên, chọn nhiều bản để xử lý cùng lúc.
+
+![Record](docs/anh/web-record.png)
+
+### Một bản ghi: tóm tắt
+
+Trình phát có tua 10 giây và đổi tốc độ, bên dưới là tóm tắt và các ý chính của buổi nói chuyện.
+
+![Bản ghi](docs/anh/web-ban-ghi.png)
+
+### Một bản ghi: việc và lời chép
+
+Việc cần làm rút ra từ bản ghi, bấm "+ Action" để đưa vào danh sách việc. Lời chép đầy đủ chia theo người nói, mỗi câu có mốc thời gian để bấm nghe lại đúng đoạn; tìm trong lời chép và sửa từ nghe nhầm.
+
+![Lời chép](docs/anh/web-loi-chep.png)
+
+### Một bản ghi: sơ đồ ý
+
+Nội dung buổi nói chuyện vẽ thành sơ đồ nhánh, đổi qua lại giữa dạng chữ và dạng hình.
+
+![Sơ đồ ý](docs/anh/web-so-do-y.png)
+
+### Hỏi Relic
+
+Màn trò chuyện để hỏi lại nội dung các bản ghi hoặc nhờ soạn mail, đặt nhắc. Có gợi ý câu hỏi sẵn và ba mức trả lời: Nhanh, Bình thường, Suy nghĩ kỹ.
+
+![Hỏi Relic](docs/anh/web-hoi-relic.png)
+
+### Trên điện thoại
+
+Web app tự co theo màn hình nhỏ. App Flutter có cùng các màn, với thanh điều hướng bốn mục ở dưới: Action, Record, Hỏi Relic, Hồ sơ.
+
+| Web app trên điện thoại | App Flutter |
+|---|---|
+| <img src="docs/anh/web-dien-thoai.png" width="300"> | <img src="docs/anh/app-flutter.png" width="300"> |
 
 ## Trong repo có gì
 
@@ -45,7 +95,6 @@ Muốn chạy trên iPhone hoặc Android thì chạy `flutter create .` trong `
 
 ## Giao diện làm được gì
 
-- Hôm nay: việc quá hạn, việc trong ngày, việc sắp tới; đánh dấu xong và mở lại.
 - Record: danh sách bản ghi, trang một bản ghi có trình phát, tóm tắt, ý chính, lời chép theo người nói và sơ đồ ý.
 - Action: việc và lời nhắc rút ra từ lời nói, kèm câu gốc trong bản ghi.
 - Hỏi Relic: màn trò chuyện để hỏi lại nội dung các bản ghi.
@@ -84,7 +133,63 @@ Relic is a card-shaped voice recorder with software around it: record a meeting,
 
 This repository holds **the interface only**, running on sample data. You can open it straight away, with no account and no card.
 
-Screenshots are at the top of this page.
+## Screens
+
+### Product site
+
+The first page a visitor sees: tagline, product image, what Relic does, pricing and support. Vietnamese and English, with dropdown menus and search.
+
+![Product site](docs/anh/trang-chu.png)
+
+### The Relic card page
+
+Introduces the recorder card: its shape, how to use it and its specifications.
+
+![Relic card](docs/anh/may-relic.png)
+
+### Action: tasks
+
+The main screen of the web app. Tasks and reminders taken from speech, grouped into Overdue, Today and Upcoming. Each task shows its time, who owes it to whom, and the source sentence from the recording. Tick the circle to mark it done; add a task or reminder by hand at the top right.
+
+![Action](docs/anh/web-action.png)
+
+### Record: list of recordings
+
+Every recording by date, with its time and length. Filter by folder on the left, search by name, and select several at once.
+
+![Record](docs/anh/web-record.png)
+
+### A recording: summary
+
+A player with 10-second skip and speed control, followed by the summary and key points of the conversation.
+
+![Recording](docs/anh/web-ban-ghi.png)
+
+### A recording: tasks and transcript
+
+Tasks found in the recording, each with a "+ Action" button to add it to the task list. The full transcript is split by speaker, and every line has a timestamp that plays that exact moment. You can search the transcript and correct misheard words.
+
+![Transcript](docs/anh/web-loi-chep.png)
+
+### A recording: mind map
+
+The conversation drawn as a branching map, switchable between text and diagram.
+
+![Mind map](docs/anh/web-so-do-y.png)
+
+### Ask Relic
+
+A chat screen for questions about past recordings, or for drafting an email or setting a reminder. It offers suggested questions and three answer modes: Fast, Normal and Think harder.
+
+![Ask Relic](docs/anh/web-hoi-relic.png)
+
+### On a phone
+
+The web app adapts to small screens. The Flutter app has the same screens, with a four-item bottom bar: Action, Record, Ask Relic, Profile.
+
+| Web app on a phone | Flutter app |
+|---|---|
+| <img src="docs/anh/web-dien-thoai.png" width="300"> | <img src="docs/anh/app-flutter.png" width="300"> |
 
 ## What is here
 
@@ -117,7 +222,6 @@ To run on iPhone or Android, run `flutter create .` inside `app/` first to gener
 
 ## What the interface covers
 
-- Today: overdue, today's and upcoming tasks; mark done and reopen.
 - Record: the list of recordings, and a recording page with a player, summary, key points, a transcript by speaker and a mind map.
 - Action: tasks and reminders taken from speech, each with its source sentence in the recording.
 - Ask Relic: a chat screen for questions about past recordings.
