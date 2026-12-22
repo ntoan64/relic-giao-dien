@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="vi" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try { const m = localStorage.getItem("relic_ma"); if (m && location.pathname.startsWith("/app/")) window.__tqSom = { ma: m, r: fetch("/api/tong-quan", { headers: { "X-Khoa": m }, ...(typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(30000) } : {}) }).catch(() => null) }; } catch {}</script>
+<script src="giao-dien.js"></script>
+<script src="khoi-phuc.js"></script>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<title>Relic</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/chuan.css">
+<style>
+  :root { --the:var(--nen); --xanh:var(--chu); --xanh-nhat:var(--ke-nhat); }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  body { background:var(--nen); color:var(--chu); font:15px/1.55 "Be Vietnam Pro", system-ui, sans-serif; -webkit-font-smoothing:antialiased; min-height:100dvh; padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  header { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; padding:14px 20px; padding-top:calc(14px + env(safe-area-inset-top)); background:rgba(250,250,247,.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--ke); }
+  .logo { font:600 23px Lexend, sans-serif; letter-spacing:-.04em; }
+  header .phu { margin-left:auto; display:flex; align-items:center; gap:8px; font-size:13px; color:var(--mo); }
+  .cham-led { width:7px; height:7px; border-radius:50%; background:var(--led); box-shadow:0 0 8px var(--led); }
+  main { max-width:560px; margin:0 auto; padding:20px; }
+  .tab { display:none; } .tab.hien { display:block; animation:vao .25s ease; }
+  @keyframes vao { from { opacity:0; transform:translateY(6px); } }
+  h2.tieu { font:600 24px "Be Vietnam Pro"; letter-spacing:-.02em; margin:4px 0 4px; }
+  p.phu-de { color:var(--mo); margin-bottom:18px; }
+  .the { background:var(--the); border:1px solid var(--ke); border-radius:16px; padding:18px; margin-bottom:12px; }
+  .the h3 { font-size:15px; font-weight:600; color:#111; margin-bottom:10px; }
+  .mo { color:var(--mo); font-size:13px; }
+  .dong { display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-top:1px solid var(--ke); }
+  .dong:first-child { border-top:0; padding-top:0; } .dong:last-child { padding-bottom:0; }
+  .dong .noi { flex:1; min-width:0; }
+  .nhan { font-size:12px; padding:2px 9px; border-radius:99px; background:var(--xanh-nhat); color:var(--xanh); white-space:nowrap; font-weight:500; }
+  .nhan.tre { background:#FDEBE2; color:var(--do); }
+  .nut { border:0; background:var(--chu); color:var(--nen); border-radius:10px; padding:11px 16px; font-weight:500; cursor:pointer; }
+  .nut.phu { background:transparent; color:var(--chu); border:1px solid var(--ke); }
+  .nut.nho { padding:6px 11px; font-size:13px; }
+  .chao-giua { text-align:center; padding:12vh 8px 24px; }
+  .chao-giua h2 { font-size:30px; font-weight:600; letter-spacing:-.02em; }
+  .chao-giua p { color:var(--mo); max-width:30em; margin:10px auto 0; }
+  .chip-nhom { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .chip-nhom button { border:1px solid var(--ke); background:var(--nen); border-radius:99px; padding:7px 14px; font-size:14px; cursor:pointer; }
+  .chip-nhom button.chon { background:var(--chu); color:var(--nen); border-color:var(--chu); }
+  .mau-luoi { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:12px; }
+  .mau-the { border:1px solid var(--ke); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
+  .mau-the.chon { border-color:var(--chu); box-shadow:inset 0 0 0 1px var(--chu); }
+  .mau-the span { font-size:12px; } .mau-the b { font-size:16px; } .mau-the p { color:var(--mo); font-size:14px; flex:1; margin-bottom:6px; }
+  .goi-so { font-size:28px; font-weight:600; letter-spacing:-.02em; margin-bottom:10px; }
+  .goi-tk { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .goi-tk b { font-size:24px; font-weight:600; }
+  .ben-trong { font-size:13px; padding:4px 10px 8px; }
+  #vao { position:fixed; inset:0; z-index:60; background:var(--nen); display:flex; flex-direction:column; overflow:auto; }
+  #vao[hidden] { display:none; }
+  .vao-hop { width:min(420px, 100%); background:var(--the); border:1px solid var(--ke); border-radius:20px; padding:28px; }
+  @media (max-width:420px) { .vao-hop { border:0; padding:8px 4px; background:none; } }
+  .vao-khung { margin:auto; padding:40px 24px; box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:72px; align-items:center; width:100%; max-width:1040px; }
+  .vao-ben { max-width:440px; }
+  .vao-ben-chu { display:flex; align-items:center; gap:16px; font:600 72px/1 Lexend, sans-serif; letter-spacing:-.05em; margin:0 0 18px; }
+  .vao-ben-chu::after { content:""; width:78px; height:37px; background:url(/anh/logo-relic.svg) center/contain no-repeat; }
+  .vao-ben h2 { font:500 28px/1.25 Lexend, sans-serif; letter-spacing:-.02em; margin:0 0 12px; }
+  .vao-ben > p { color:var(--mo); font-size:16px; line-height:1.6; margin:0 0 28px; }
+  .vao-ba { list-style:none; padding:0; margin:0 0 36px; display:grid; gap:16px; }
+  .vao-ba li { display:flex; gap:14px; align-items:flex-start; font-size:14px; color:var(--mo); line-height:1.5; }
+  .vao-ba i { width:8px; height:8px; border-radius:50%; margin-top:7px; flex:none; }
+  .vao-ba b { display:block; color:var(--chu); font-weight:600; font-size:15px; }
+  .vao-bm { border-top:1px solid var(--ke); padding-top:18px; max-width:440px; }
+  .vao-bm summary { list-style:none; cursor:pointer; font-size:14px; color:var(--mo); display:flex; align-items:center; gap:8px; width:max-content; }
+  .vao-bm summary::-webkit-details-marker { display:none; }
+  .vao-bm summary::after { content:""; width:7px; height:7px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(-45deg); transition:transform .2s; }
+  .vao-bm[open] summary::after { transform:rotate(45deg); }
+  .vao-bm summary:hover, .vao-bm[open] summary { color:var(--chu); }
+  .vao-bm ul { list-style:none; padding:0; margin:14px 0 12px; display:grid; gap:8px; font-size:13px; color:var(--mo); line-height:1.5; }
+  .vao-bm[open] ul, .vao-bm[open] > a { animation:vao-mo .25s ease both; }
+  .vao-bm li { display:flex; gap:9px; }
+  .vao-bm li::before { content:""; width:14px; height:14px; margin-top:3px; flex:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232BD46B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .vao-bm > a { font-size:13px; color:var(--chu); text-underline-offset:3px; }
+  .vao-dau { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:20px; padding:14px 28px; border-bottom:1px solid var(--ke); background:var(--nen); }
+  .vao-dau-logo { display:flex; align-items:center; gap:8px; font:600 20px Lexend, sans-serif; letter-spacing:-.04em; color:var(--chu); text-decoration:none; }
+  .vao-dau-logo::after { content:""; width:34px; height:16px; background:url(/anh/logo-relic.svg) center/contain no-repeat; }
+  .vao-dau a.vao-ve { color:var(--mo); font-size:14px; text-decoration:none; padding-left:20px; border-left:1px solid var(--ke); }
+  .vao-dau a:hover { color:var(--chu); }
+  .vao-dau-phai { margin-left:auto; display:flex; align-items:center; gap:16px; }
+  .vao-dau-phai > a { color:var(--mo); font-size:14px; text-decoration:none; }
+  .vao-dau .vao-ngon-ngu { position:static; }
+  .vao-chan { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:18px 28px; border-top:1px solid var(--ke); font-size:13px; color:var(--mo); }
+  .vao-chan-lk { display:flex; gap:20px; } .vao-chan a { color:var(--mo); text-decoration:none; } .vao-chan a:hover { color:var(--chu); text-decoration:underline; }
+  .vao-hop .vao-logo { display:none; }
+  @keyframes vao-len { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  @keyframes vao-mo { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+  #vao:not([hidden]) .vao-ben > * { animation:vao-len .7s cubic-bezier(.2,.7,.2,1) both; }
+  #vao .vao-ben > :nth-child(2) { animation-delay:.06s; } #vao .vao-ben > :nth-child(3) { animation-delay:.12s; } #vao .vao-ben > :nth-child(4) { animation-delay:.18s; } #vao .vao-ben > :nth-child(5) { animation-delay:.24s; }
+  #vao:not([hidden]) .vao-hop { animation:vao-len .7s .1s cubic-bezier(.2,.7,.2,1) both; }
+  #vao .vao-hop.dk .chi-dk:not([hidden]), #vao .vao-hop.dk #vao-kh:not([hidden]), #vao .vao-hop.mo-email #form-vao { animation:vao-mo .28s ease both; }
+  #vao .vao-hop:not(.dk) .vao-tieu .t-dn, #vao .vao-hop.dk .vao-tieu .t-dk { display:inline-block; animation:vao-mo .28s ease both; }
+  #vao #form-vao input:not([type=checkbox]) { transition:border-color .18s, box-shadow .18s, background-color .18s; }
+  #vao #form-vao input:not([type=checkbox]):hover { border-color:color-mix(in srgb, var(--chu) 22%, var(--ke)); }
+  #vao #form-vao input:not([type=checkbox]):focus { outline:0; border-color:var(--chu); box-shadow:0 0 0 4px color-mix(in srgb, var(--chu) 8%, transparent); }
+  #vao .nut, #vao .vao-tab button { transition:background-color .18s, border-color .18s, color .18s, box-shadow .18s, transform .12s; }
+  #vao .nut:active { transform:scale(.985); }
+  #vao .vao-email-nut:hover { border-color:color-mix(in srgb, var(--chu) 30%, var(--ke)); }
+  @media (min-width:761px) { #vao .vao-hop { border-radius:24px; padding:36px; box-shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 40px -12px rgba(0,0,0,.10); border-color:color-mix(in srgb, var(--ke) 70%, transparent); } }
+  @media (prefers-reduced-motion:reduce) { #vao *, #vao *::before { animation:none !important; transition:none !important; } }
+  @media (min-width:761px) {
+    .vao-hop .vao-chinh-sach { display:none; }
+    #vao .vao-tab { background:none; padding:0; border-radius:0; border-bottom:1px solid var(--ke); gap:24px; display:flex; }
+    #vao .vao-tab button { flex:none; padding:0 0 12px; border-radius:0; background:none !important; box-shadow:none !important; border-bottom:2px solid transparent; margin-bottom:-1px; font-size:15px; }
+    #vao .vao-hop:not(.dk) .vao-tab button:first-child, #vao .vao-hop.dk .vao-tab button:last-child { border-bottom-color:var(--chu); }
+  }
+  @media (max-width:760px) { .vao-dau { padding:12px 16px; } .vao-dau a.vao-ve, .vao-dau-phai > a, .vao-chan { display:none; } .vao-khung { padding:24px 16px; } }
+  @media (max-width:900px) { .vao-khung { grid-template-columns:minmax(0,1fr); justify-items:center; gap:0; } .vao-ben { display:none; } }
+  .vao-tab { display:grid; grid-template-columns:1fr 1fr; padding:4px; background:var(--nen-phu); border-radius:12px; margin:0 0 22px; }
+  :root[data-giao-dien=toi] .vao-hop:not(.dk) .vao-tab button:first-child, :root[data-giao-dien=toi] .vao-hop.dk .vao-tab button:last-child { background:var(--noi-nen); }
+  .vao-tab button { border:0; background:none; padding:9px 8px; border-radius:9px; font:500 14px Inter, system-ui, sans-serif; color:var(--mo); cursor:pointer; transition:background .15s, color .15s; }
+  .vao-hop:not(.dk) .vao-tab button:first-child, .vao-hop.dk .vao-tab button:last-child { background:var(--the); color:var(--chu); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  #vao.dang-khoi-phuc .vao-khung, #vao.dang-khoi-phuc .vao-chan { display:none; }
+  .vao-tieu { font:600 22px Lexend, sans-serif; letter-spacing:-.02em; margin:0 0 4px; }
+  .vao-tieu + .mo { font-size:14px; margin:0 0 18px; }
+  .vao-hop.dk .t-dn, .vao-hop:not(.dk) .t-dk { display:none; }
+  .vao-email-nut { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; } .vao-email-nut svg { width:20px; height:20px; }
+  #vao .vao-email-nut { min-height:44px; height:44px; border-radius:999px; font-size:15px; }
+  .vao-nhap-ma { margin-top:12px; text-align:left; } .vao-nhap-ma label { font-size:14px; font-weight:500; } .vao-nhap-ma input { margin-top:6px; letter-spacing:.04em; } .vao-nhap-ma .mo { font-size:13px; margin:6px 0 0; } #vao-v1 > .vao-tieu { text-align:center; } #o-ma-dau { text-transform:uppercase; }
+  .vao-hop [hidden] { display:none !important; } .bb-menu { display:inline-block; position:relative; vertical-align:middle; margin-left:6px; } .bb-menu summary { list-style:none; cursor:pointer; } .bb-menu summary::-webkit-details-marker { display:none; } .bb-menu-ds { position:absolute; right:0; top:calc(100% + 6px); z-index:5; min-width:240px; font-size:15px; font-weight:400; letter-spacing:0; text-transform:none; } .bb-menu-ds button { display:block; width:100%; text-align:left; } #hoi-bg[hidden], #bb-cong-cu[hidden] { display:none; } .vao-phu { text-align:center; margin:-12px 0 22px; } #form-ma .vao-dy { display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--mo); line-height:1.5; }
+  .dai-xn { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:14px; color:var(--mo); border-bottom:1px solid var(--ke); padding:8px 2px; margin-bottom:12px; } .dai-xn[hidden] { display:none; }
+  #vao-nut { display:flex; align-items:center; justify-content:center; gap:10px; padding:16px; font-size:17px; font-weight:600; border-radius:14px; background:var(--nut-nen); color:var(--nut-chu); border:0; box-shadow:0 0 0 0 transparent; transition:box-shadow .2s, transform .1s; }
+  #vao-nut { flex-wrap:wrap; row-gap:2px; }
+  #vao-nut[data-phu]::after { content:attr(data-phu); flex-basis:100%; font-size:13px; font-weight:500; opacity:.75; }
+  #vao-nut:hover { box-shadow:0 0 0 5px color-mix(in srgb, var(--nut-nen) 12%, transparent); }
+  #vao-nut:active { transform:scale(.99); }
+  #vao-nut::before { content:""; width:46px; height:22px; flex:none; background:url(/anh/logo-relic.svg) center/contain no-repeat; }
+  #vao-kh { margin-top:10px; }
+  #form-vao .vao-dy { display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--mo); margin:16px 0 4px; line-height:1.5; }
+  #form-vao .vao-dy[hidden] { display:none; }
+  .vao-dy input { width:18px; height:18px; margin-top:1px; flex:none; accent-color:var(--led); }
+  .vao-dy a { color:var(--chu); }
+  #vao-ten, #vao-email, #vao-mk, #vao-mk2 { padding-left:42px; background:var(--the) no-repeat 14px center/18px; }
+  #vao-ten { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E5E5E' stroke-width='1.8'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E"); }
+  #vao-email { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E5E5E' stroke-width='1.8'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E"); }
+  #vao-mk, #vao-mk2 { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E5E5E' stroke-width='1.8'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E"); }
+  .mk-do { height:4px; border-radius:2px; background:var(--ke); margin-top:8px; overflow:hidden; }
+  .mk-do i { display:block; height:100%; width:0; transition:width .2s, background .2s; }
+  .mk-chu { font-size:12px; color:var(--mo); margin-top:4px; min-height:1.2em; }
+  .vao-logo { font:600 34px Lexend, sans-serif; letter-spacing:-.04em; text-align:center; margin-bottom:28px; }
+  .vao-logo::before { content:""; display:block; width:64px; height:31px; margin:0 auto 10px; background:url(/anh/logo-relic.svg) center/contain no-repeat; }
+  #form-vao [hidden] { display:none; }
+  #form-vao label { display:block; font-size:13px; color:var(--mo); margin:12px 0 4px; }
+  #form-vao .nut { margin-top:6px; padding:13px; }
+  .vao-hoac { display:flex; align-items:center; gap:10px; color:var(--mo); font-size:13px; margin:18px 0 12px; }
+  .vao-hoac::before, .vao-hoac::after { content:""; flex:1; height:1px; background:var(--ke); }
+  .vao-hang-nha { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:10px; margin-top:12px; }
+  .vao-hang-nha svg, .vao-hang-nha img { flex:none; }
+  .vao-hang-nha[hidden], .vao-nha-nut[hidden] { display:none; }
+  #vao .vao-nha-nut { min-width:0; margin-top:0; }
+  #vao .vao-apple { background:#000; color:#fff; border:1px solid #000; }
+  #vao .vao-apple:hover { opacity:.86; }
+  .vao-apple .logo-apple { width:18px; height:18px; margin-top:-2px; }
+  .vao-google-o { position:relative; }
+  .vao-google-o > .nut { width:100%; margin:0; pointer-events:none; }
+  .vao-google-o:hover > .nut { border-color:color-mix(in srgb, var(--chu) 30%, var(--ke)); }
+  .vao-google-o:focus-within > .nut { outline:2px solid var(--chu); outline-offset:2px; }
+  #nut-google { position:absolute; inset:0; opacity:0; }
+  #nut-google iframe { color-scheme:light; }
+  :root[data-giao-dien=toi] #vao .vao-apple { background:#fff; color:#000; border-color:#fff; }
+  .cach-vao { margin-bottom:14px; }
+  .the-khong-noi { margin:8px 0 14px; } .the-khong-noi p { font-size:14px; margin:0 0 10px; } .the-khong-noi .nut { margin-bottom:6px; }
+  .cach-vao .dong small { display:block; }
+  .gan-google { position:relative; display:inline-flex; flex:none; }
+  .gan-google > .nut { pointer-events:none; margin:0; }
+  .gan-google:hover > .nut { border-color:color-mix(in srgb, var(--chu) 30%, var(--ke)); }
+  #gan-google { position:absolute; inset:0; opacity:0; }
+  .lk { border:0; background:none; color:var(--chu); text-decoration:underline; cursor:pointer; font-size:14px; padding:0; }
+  #vao-ma { margin-top:12px; }
+  .vao-chu { font-size:12px; text-align:center; margin-top:24px; }
+  .vao-chu a { color:var(--chu); }
+  #dai-xem-thu { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#EEF2FF; border:1px solid #C7D2FE; border-radius:14px; padding:10px 14px; margin-bottom:14px; font-size:14px; }
+  #dai-xem-thu[hidden] { display:none; }
+  #bang-nhac { display:grid; gap:8px; margin-bottom:14px; }
+  #bang-nhac[hidden] { display:none; }
+  .nhac-toi { display:flex; align-items:center; gap:12px; background:#FFF7ED; border:1px solid #FED7AA; border-radius:14px; padding:12px 14px; }
+  .nhac-toi div { flex:1; } .nhac-toi b { display:block; font-weight:600; } .nhac-toi small { color:var(--mo); }
+  .dong-cb { display:flex; gap:10px; align-items:center; padding:6px 0; font-size:15px; }
+  .hang-nut { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .hang-nut.dia-diem, .hang-nut.tk-nhanh { flex-direction:column; align-items:stretch; max-width:420px; } .hang-nut.dia-diem { align-items:flex-start; } .viec-ngoai a.nut { text-decoration:none; }
+  .ds-dia-diem { list-style:none; padding:0; margin:0; display:grid; gap:14px; } .ds-dia-diem li { display:flex; gap:12px; align-items:flex-start; } .ds-dia-diem li > div { display:grid; gap:2px; min-width:0; } .ds-dia-diem img { width:84px; height:84px; flex:none; object-fit:cover; border-radius:12px; } .ds-dia-diem a.ten { color:inherit; font-weight:600; text-decoration:none; } .ds-dia-diem .hang-nut { margin:4px 0 0; }
+  .tk-nhanh form { display:grid; gap:8px; }
+  .dong.sua { cursor:pointer; } .dong.sua:hover .noi { text-decoration:underline; text-decoration-color:var(--ke); }
+  #o-hoi { margin:auto; border:0; border-radius:16px; padding:20px; width:min(380px, calc(100vw - 32px)); background:var(--nen); color:var(--chu); }
+  #o-hoi::backdrop { background:rgba(0,0,0,.4); }
+  #o-hoi p { font-size:16px; line-height:1.5; }
+  #o-hoi .hang-nut { margin:18px 0 0; }
+  .ben-ds i[data-icon] { display:inline-flex; width:20px; height:20px; flex:none; } .ben-ds i[data-icon] svg { width:20px; height:20px; }
+  .ben-nhom-mo { margin-top:6px; } .ben-nhom-mo summary { list-style:none; display:flex; align-items:center; justify-content:space-between; padding:9px 10px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600; color:var(--mo); }
+  .ben-hai { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 6px 16px; }
+  .mat-relic { display:inline-block; width:30px; height:14px; vertical-align:middle; margin-left:4px; overflow:visible; } .mat-relic.lon { display:block; width:64px; height:30px; margin:0 auto 14px; }
+  .mat-relic .mr-l, .mat-relic .mr-c { transform-box:fill-box; transform-origin:center; }
+  .mat-relic.chop .mr-l, .mat-relic.chop .mr-c { animation:mr-chop .28s ease-in-out; }
+  .mat-relic.nghe .mr-l { animation:mr-nhip 1s ease-in-out infinite; }
+  .mat-relic.lam .mr-c { animation:mr-sang 1.1s ease-in-out infinite; }
+  .mat-relic.gat { animation:mr-gat .6s ease; }
+  @keyframes mr-chop { 50% { transform:scaleY(.12); } }
+  @keyframes mr-nhip { 50% { transform:scale(1.2); } }
+  @keyframes mr-sang { 50% { transform:scale(1.15); opacity:.55; } }
+  @keyframes mr-gat { 35% { transform:translateY(2px); } 70% { transform:translateY(-1px); } }
+  :root.mat-tat .mat-relic { display:none; }
+  @media (prefers-reduced-motion: reduce) { .mat-relic, .mat-relic * { animation:none !important; } }
+  .o-gio { display:flex; align-items:center; gap:10px; margin:0 0 12px; } .o-gio input { width:auto; min-width:110px; } .o-gio span { color:var(--mo); font-size:14px; } .o-gio[hidden] { display:none; }
+  .tk-noi { display:grid; gap:10px; } .tk-dong { display:grid; grid-template-columns:minmax(80px,140px) 1fr 44px; gap:4px 10px; align-items:center; } .tk-dong i { height:8px; border-radius:99px; background:#EEE; overflow:hidden; } .tk-dong i b { display:block; height:100%; background:var(--listen); } .tk-dong em { font-style:normal; font-variant-numeric:tabular-nums; text-align:right; } .tk-dong small { grid-column:2 / 4; color:var(--mo); font-size:13px; } .tk-dong span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tk-nhan { margin:12px 0 0; padding-left:18px; display:grid; gap:4px; } .tk-ghi { font-size:12px; margin:8px 0 0; } .tk-nut { margin-top:14px; flex-wrap:wrap; } .kn-ds { list-style:none; padding:0; margin:12px 0 0; } .kn-ds li { display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid var(--ke); }
+  .hoi-bg { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; } @media (max-width:520px) { .hoi-bg [data-goi=kiemTraBienBan] { flex-basis:100%; } } .hoi-bg input { flex:1; min-width:0; font:inherit; padding:10px 12px; border:1px solid var(--ke); border-radius:12px; background:var(--the); color:var(--chu); }
+  .ai-buoc { margin:0 0 6px; padding-left:22px; display:grid; gap:12px; } .ai-buoc li { padding-left:4px; } .ai-buoc b { display:block; margin-bottom:4px; } .ai-buoc .mo { font-size:14px; }
+  .ai-them { margin:14px 0 4px; } .ai-them > summary { cursor:pointer; font-weight:600; margin-bottom:12px; }
+  .ai-cach-khac { margin:14px 0 10px; } .ai-cach-khac summary { cursor:pointer; font-size:14px; color:var(--mo); margin-bottom:10px; }
+  .ben-gan-trong { margin:8px 10px; font-size:13px; color:var(--mo); }
+  .la-web #tab-ghi .dong-may { display:none; }
+  .ben-nut { display:flex; align-items:center; justify-content:center; gap:6px; padding:10px 6px; white-space:nowrap; border:1px solid var(--ke); border-radius:12px; background:var(--the); color:var(--chu); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  .ben-nut:hover { border-color:var(--chu); } .ben-nut i { width:9px; height:9px; border-radius:50%; flex:none; }
+  .ben-nut.ghi i { background:var(--listen); } .ben-nut.hoi i { background:var(--action); }
+  .cham-ben { width:20px; height:20px; flex:none; display:grid; place-items:center; } .cham-ben::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--m); }
+  .ben-hai .ben-menu { grid-column:1 / -1; }
+  .ben-gan { flex:1; min-height:0; overflow:auto; margin-top:14px; padding-top:10px; border-top:1px solid var(--ke); scrollbar-width:thin; }
+  .ben-gan h4 { margin:10px 10px 4px; font-size:12px; font-weight:500; color:var(--mo); }
+  .ben-gan-dong { display:flex; align-items:center; border-radius:8px; } .ben-gan-dong:hover, .ben-gan-dong.chon { background:#EFEFEF; }
+  .ben-gan-dong > button:first-child { flex:1; min-width:0; text-align:left; padding:7px 10px; border:0; background:none; color:inherit; font:inherit; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; }
+  .ben-gan-dong .xoa { visibility:hidden; border:0; background:none; color:var(--mo); font-size:16px; padding:0 8px; cursor:pointer; } .ben-gan-dong:hover .xoa, .ben-gan-dong:focus-within .xoa { visibility:visible; }
+  .ben-the { display:flex !important; align-items:center; gap:8px; font-size:13px !important; color:var(--mo); cursor:pointer; } .ben-the i { width:8px; height:8px; border-radius:50%; background:#C9CDD2; flex:none; } .ben-the.noi i { background:var(--led); }
+  .ben-nhom-mo summary::-webkit-details-marker { display:none; } .ben-nhom-mo summary:hover { background:#EFEFEF; }
+  .ben-nhom-mo .mui { width:7px; height:7px; border-right:1.5px solid; border-bottom:1.5px solid; transform:rotate(-45deg); transition:transform .15s; margin-right:4px; } .ben-nhom-mo[open] .mui { transform:rotate(45deg); }
+  .ben-nhom-mo button { display:flex; align-items:center; gap:12px; width:100%; }
+  .vao-hai:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .vao-hai label, .vao-hai input { display:block; width:100%; box-sizing:border-box; }
+  .vao-hop { position:relative; } .vao-ngon-ngu { position:absolute; top:14px; right:14px; display:inline-flex; align-items:center; gap:6px; border:1px solid var(--ke); background:transparent; color:inherit; border-radius:999px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; } .vao-ngon-ngu svg { width:16px; height:16px; }
+  .vao-chinh-sach { display:flex; justify-content:center; gap:18px; margin-top:18px; font-size:11.5px; } .vao-chinh-sach a { color:var(--mo); opacity:.75; text-decoration:none; } .vao-chinh-sach a:hover, .vao-chinh-sach a:focus-visible { opacity:1; text-decoration:underline; }
+  .ben-ds button:not(.chon) [data-icon] svg [stroke], .ben-ds button:not(.chon) > svg [stroke], .ben-bg summary svg [stroke] { stroke:currentColor; }
+  .the.bao-cu { display:flex; align-items:center; gap:12px; justify-content:space-between; border-color:var(--action); font-size:14px; }
+  #o-thu-truoc { margin:auto; border:0; border-radius:18px; padding:0; width:min(560px, calc(100vw - 24px)); max-height:calc(100vh - 24px); background:var(--nen); color:var(--chu); }
+  #o-thu-truoc::backdrop { background:rgba(0,0,0,.35); } .tt-khung { padding:20px; display:flex; flex-direction:column; gap:12px; }
+  .tt-dau { display:flex; align-items:center; justify-content:space-between; } .tt-dau h3 { margin:0; font-size:20px; } .tt-dong-nut { border:0; background:none; font-size:26px; line-height:1; cursor:pointer; color:var(--mo); }
+  .tt-mo-ta { font-size:14px; margin:0; } .tt-o { display:flex; gap:8px; align-items:center; } .tt-o input { flex:1; min-width:0; }
+  #tt-buoc-1 { display:flex; flex-direction:column; gap:10px; } #tt-buoc-1 .nut { align-self:flex-start; }
+  .tt-mic { width:40px; height:40px; border-radius:50%; border:1px solid var(--ke); background:transparent; color:var(--listen); cursor:pointer; flex:none; } .tt-mic.dang-nghe { background:var(--listen); color:#fff; border-color:var(--listen); }
+  #tt-luot { display:flex; flex-direction:column; gap:8px; max-height:38vh; overflow:auto; padding:4px 0; }
+  .tt-cau { max-width:86%; padding:9px 13px; border-radius:14px; font-size:15px; line-height:1.5; } .tt-cau.ban { align-self:flex-end; background:var(--chu); color:var(--nen); }
+  .tt-cau.doi { align-self:flex-start; border:1px dashed var(--ke); } .tt-cau.doi small { display:block; font-size:11px; color:var(--mo); margin-bottom:2px; }
+  .tt-doc { font-size:13px; color:var(--mo); display:inline-flex; align-items:center; gap:6px; }
+  #tt-nhan-xet { border-top:1px solid var(--ke); padding-top:12px; font-size:15px; } #tt-nhan-xet h4 { margin:10px 0 4px; font-size:14px; } #tt-nhan-xet ul { margin:0; padding-left:18px; line-height:1.6; }
+  #tt-nhan-xet blockquote { margin:4px 0 0; padding-left:10px; border-left:2px solid var(--ke); color:var(--mo); font-size:14px; }
+  .ai-thu { margin-top:10px; padding:12px; border-radius:12px; background:var(--the, #F6F6F4); font-size:14px; } .ai-thu b { display:block; margin-bottom:4px; } .ai-thu q { display:block; margin:6px 0 8px; font-size:15px; }
+  .ai-hd { display:block; color:var(--mo); font-size:13px; margin-top:2px; } .ai-hd a { color:inherit; }
+  #ds-nhat-ky { margin-top:12px; } .nk-dong { align-items:center; gap:12px; } .nk-dong > span { flex:1; } .nk-icon { width:22px; height:22px; flex:none; display:inline-flex; } .nk-icon svg { width:22px; height:22px; }
+  .bao-sai { display:block; margin:6px 0 12px; font-size:13px; color:var(--mo); background:none; border:0; padding:0; text-decoration:underline; cursor:pointer; }
+  .bat-dau h3 { display:flex; justify-content:space-between; align-items:center; margin:0 0 10px; } .bat-dau h3 button { border:0; background:none; color:var(--mo); font:inherit; font-size:13px; cursor:pointer; }
+  .bat-dau ol { list-style:none; margin:0; padding:0; } .bat-dau li { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--ke); }
+  .bat-dau li:first-child { border-top:0; } .bat-dau .o { width:22px; height:22px; border-radius:50%; border:2px solid var(--ke); flex:none; display:grid; place-items:center; font-size:12px; }
+  .bat-dau li.xong .o { background:var(--led); border-color:var(--led); color:#fff; } .bat-dau li.xong span { color:var(--mo); text-decoration:line-through; }
+  .bat-dau li button { margin-left:auto; } .bat-dau .mo { font-size:13px; margin:0 0 6px; }
+  #o-vai-tro, #o-can-the { margin:auto; border:0; border-radius:18px; padding:22px; width:min(520px, calc(100vw - 32px)); max-height:calc(100vh - 32px); background:var(--nen); color:var(--chu); }
+  #o-vai-tro::backdrop, #o-can-the::backdrop { background:rgba(0,0,0,.35); } #o-vai-tro h3 { margin:0 0 14px; font-size:20px; }
+  #o-vai-tro input#vt-ten, #o-vai-tro input#vt-sdt { width:100%; box-sizing:border-box; }
+  .vt-nhan { display:block; font-weight:600; font-size:14px; margin:14px 0 8px; } .vt-nhan small { font-weight:400; color:var(--mo); }
+  .chip-ds { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip-chon input { position:absolute; opacity:0; pointer-events:none; }
+  .chip-chon span { display:inline-block; padding:7px 13px; border:1px solid var(--ke); border-radius:999px; font-size:14px; cursor:pointer; user-select:none; }
+  .chip-chon input:checked + span { background:var(--chu); color:var(--nen); border-color:var(--chu); }
+  .chip-chon input:focus-visible + span { outline:2px solid var(--listen); outline-offset:2px; }
+  #o-vai-tro .hang-nut { margin-top:20px; }
+  .tt-dong { display:flex; gap:12px; padding:8px 0; border-bottom:1px solid var(--ke); font-size:14px; } .tt-dong span { color:var(--mo); min-width:140px; } .tt-dong b { font-weight:500; } .tt-dong i { color:var(--mo); font-style:normal; }
+  #the-thong-tin .nut { margin-top:12px; }
+  #o-sua { margin:auto; border:0; border-radius:16px; padding:20px; width:min(440px, calc(100vw - 32px)); background:var(--nen); color:var(--chu); }
+  #o-sua::backdrop { background:rgba(0,0,0,.4); }
+  #o-sua h3 { font-size:17px; margin-bottom:14px; }
+  #o-sua label { display:block; font-size:13px; color:var(--mo); margin:10px 0 4px; }
+  #o-sua .hang-nut { margin:16px 0 0; }
+  #o-nhap-cam-ket { margin:auto; border:0; border-radius:16px; padding:20px; width:min(480px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; background:var(--nen); color:var(--chu); }
+  #lich-gg { margin:auto; border:0; border-radius:16px; padding:20px; width:min(440px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; background:var(--nen); color:var(--chu); }
+  #lich-gg::backdrop { background:rgba(0,0,0,.4); }
+  .lich-gg { display:grid; gap:12px; }
+  .lich-gg h3 { font-size:18px; }
+  .lich-gg label { display:grid; gap:4px; font-size:14px; }
+  .lich-gg input, .lich-gg select { font:inherit; padding:10px 12px; border:1px solid var(--ke); border-radius:10px; background:var(--the); color:var(--chu); }
+  #lg-tt { min-height:1.3em; margin:0; }
+  #o-nhap-cam-ket::backdrop { background:rgba(0,0,0,.4); }
+  #o-nhap-cam-ket h3 { font-size:18px; margin-bottom:12px; }
+  #nhap-ck-nguon { margin:12px 0; overflow-wrap:anywhere; }
+  #nhap-ck-nguon q { display:block; border-left:2px solid var(--ke); padding-left:10px; margin-top:8px; }
+  #nhap-ck-chu { min-height:160px; resize:vertical; margin-bottom:12px; }
+  .loi-form { color:var(--do); font-size:14px; min-height:1.2em; margin-top:8px; } #vao-v1 .loi-form:empty { display:none; }
+  .tien-thu { color:#15803D; }
+  .nut.nguy { background:transparent; color:var(--do); border:1px solid #F3C9B8; }
+  .rong { width:100%; }
+  pre { white-space:pre-wrap; font:inherit; }
+  input:not([type=checkbox]), select, textarea { width:100%; background:var(--nen); border:1px solid var(--ke); border-radius:10px; padding:10px 12px; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--xanh); outline-offset:0; border-color:transparent; }
+  label.o { display:block; font-size:13px; color:var(--mo); margin:12px 0 6px; } label.o:first-of-type { margin-top:0; }
+  .trong { text-align:center; padding:28px 12px; color:var(--mo); }
+  .trong .bieu { font-size:30px; margin-bottom:8px; } .trong b { display:block; color:var(--chu); font-weight:600; margin-bottom:4px; }
+
+  #khung { display:flex; flex-direction:column; gap:10px; min-height:34vh; margin-bottom:18px; }
+  .bong { max-width:86%; padding:11px 15px; border-radius:18px; white-space:pre-wrap; animation:vao .2s; }
+  .bong.toi { align-self:flex-end; background:var(--chu); color:var(--nen); border-bottom-right-radius:6px; }
+  .bong.bot { align-self:flex-start; background:var(--the); border:1px solid var(--ke); border-bottom-left-radius:6px; }
+  .nguon { font:inherit; font-size:.8em; line-height:1; padding:3px 7px; margin:0 2px; border-radius:99px; border:1px solid var(--ke); background:var(--xanh-nhat); color:var(--chu); cursor:pointer; vertical-align:1px; }
+  .goi-y { display:flex; gap:8px; flex-wrap:wrap; margin:-6px 0 16px; }
+  .goi-y button { background:var(--the); border:1px solid var(--ke); border-radius:99px; padding:7px 13px; font-size:13px; cursor:pointer; }
+  .bong.dang-nghi { display:flex; align-items:center; gap:10px; color:var(--mo); background:transparent; border-style:dashed; }
+  .bong.dang-nghi .nghi-giay { color:var(--mo); font-size:12px; font-variant-numeric:tabular-nums; min-width:3.5em; }
+  .nghi-cham { display:inline-flex; gap:4px; } .nghi-cham i { width:7px; height:7px; border-radius:50%; background:var(--listen); animation:nghi 1.2s infinite ease-in-out; } .nghi-cham i:nth-child(2) { background:var(--led); animation-delay:.15s; } .nghi-cham i:nth-child(3) { background:var(--action); animation-delay:.3s; }
+  @keyframes nghi { 0%,80%,100% { transform:scale(.6); opacity:.5; } 40% { transform:scale(1); opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .nghi-cham i { animation:none; } }
+  #trang-thai { text-align:center; color:var(--mo); font-size:13px; min-height:20px; margin-bottom:10px; }
+  #song { display:flex; justify-content:center; align-items:center; gap:4px; height:34px; margin-bottom:10px; }
+  #song:not(.dang) { display:none; }
+  #song i { width:4px; height:4px; border-radius:2px; background:var(--chu); transition:height .08s; }
+  .hai-nut { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .nut-may { border:0; border-radius:22px; padding:20px 12px 16px; background:#1C1C1E; color:#fff; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer; box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px -12px rgba(0,0,0,.5); transition:transform .12s; }
+  .nut-may:active { transform:scale(.97); }
+  .nut-may .vong { width:46px; height:46px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #2A2A2D, #0C0C0D 70%); box-shadow:0 0 0 3px var(--m), 0 0 16px var(--m); }
+  #nut-listen { --m:var(--listen); } #nut-action { --m:var(--action); }
+  .nut-may.dang .vong { animation:sang 1.2s ease-in-out infinite; }
+  @keyframes sang { 50% { box-shadow:0 0 0 3px transparent, 0 0 4px var(--m); } }
+  .nut-may b { font-weight:600; font-size:16px; } .nut-may span { font-size:12px; opacity:.65; margin-top:-6px; }
+  .dk-ghi { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; } .dk-ghi[hidden] { display:none; }
+  form.go { display:flex; gap:8px; margin-top:14px; }
+  form.go input { border-radius:12px; background:var(--the); }
+
+  .cong-tac { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--ke); }
+  .cong-tac:first-of-type { border-top:0; padding-top:0; }
+  .cong-tac small { display:block; color:var(--mo); font-size:12px; }
+  .cong-tac input { appearance:none; width:44px; height:26px; border-radius:99px; background:#D6D6CF; position:relative; cursor:pointer; flex:none; transition:background .2s; }
+  .cong-tac input::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .cong-tac input:checked { background:var(--xanh); } .cong-tac input:checked::after { transform:translateX(18px); }
+  .muc-dung { margin-bottom:14px; } .muc-dung:last-child { margin-bottom:0; }
+  .muc-dung .hang { display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; }
+  .thanh { height:6px; background:#EDEDE8; border-radius:99px; overflow:hidden; } .thanh i { display:block; height:100%; background:var(--xanh); border-radius:99px; transition:width .4s; }
+  .thanh i.gan-het { background:var(--action); }
+  .goi-the { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-top:18px; }
+  .goi-the div { position:relative; border:1px solid var(--ke); border-radius:14px; padding:14px; font-size:13px; color:var(--mo); line-height:1.7; }
+  .goi-the div.dang-dung { border:2px solid var(--chu); padding:13px; color:var(--chu); }
+  .goi-the div.dang-dung::after { content:attr(data-nhan); position:absolute; top:10px; right:10px; font-size:11px; font-weight:600; background:var(--chu); color:var(--nen); border-radius:999px; padding:2px 8px; line-height:1.5; }
+  .goi-the b { display:block; color:var(--chu); font-size:15px; margin-bottom:6px; }
+  .goi-the span { display:block; }
+  .ai-quyen { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; }
+  .ai-quyen label, .chip-chon { position:relative; } .ai-quyen label { display:block; cursor:pointer; } .ai-quyen input { position:absolute; opacity:0; pointer-events:none; }
+  .ai-quyen span { display:block; height:100%; box-sizing:border-box; border:1px solid var(--ke); border-radius:14px; padding:12px 14px; }
+  .ai-quyen b { display:block; font-size:15px; margin-bottom:3px; } .ai-quyen small { color:var(--mo); font-size:13px; line-height:1.45; display:block; }
+  .ai-quyen input:checked + span { border-color:var(--chu); box-shadow:inset 0 0 0 1px var(--chu); } .ai-quyen input:focus-visible + span { outline:2px solid var(--listen); outline-offset:2px; }
+  .ai-link { margin-top:14px; border:1px dashed var(--ke); border-radius:14px; padding:14px; } .ai-link input { width:100%; box-sizing:border-box; margin:8px 0; } .ai-link p { font-size:13px; margin:10px 0 4px; } .ai-link ul { margin:0; padding-left:18px; font-size:13px; color:var(--mo); line-height:1.6; }
+  .ai-tieu { margin:22px 0 8px; font-size:14px; font-weight:600; }
+  .ai-dong { display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--ke); }
+  .ai-dong .cham { width:10px; height:10px; border-radius:50%; background:var(--led); flex:none; } .ai-dong.cho .cham { background:var(--action); }
+  .ai-dong .ten { flex:1; min-width:0; } .ai-dong .ten b { display:block; font-size:15px; } .ai-dong .ten small { color:var(--mo); font-size:13px; }
+  #luu-ai-kq { font-size:13px; color:var(--xanh); min-height:1.4em; margin-top:8px; }
+
+  nav { position:fixed; bottom:0; left:0; right:0; z-index:6; display:flex; background:rgba(250,250,247,.95); backdrop-filter:blur(12px); border-top:1px solid var(--ke); padding-bottom:env(safe-area-inset-bottom); }
+  nav button { flex:1; background:none; border:0; color:var(--mo); padding:10px 0 9px; font-size:11px; font-weight:500; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; }
+  nav button svg { width:22px; height:22px; } nav button.chon { color:var(--chu); }
+  nav button[hidden] { display:none; }
+
+  .chao { position:fixed; inset:0; z-index:20; background:var(--nen); display:flex; flex-direction:column; padding:calc(28px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom)); }
+  .chao[hidden] { display:none; }
+  .chao .buoc { flex:1; display:none; flex-direction:column; justify-content:center; max-width:440px; margin:0 auto; width:100%; animation:vao .35s ease; }
+  .chao .buoc.hien { display:flex; }
+  .chao h1 { font:600 34px "Be Vietnam Pro"; letter-spacing:-.03em; line-height:1.15; margin:28px 0 12px; }
+  .chao p { color:var(--mo); font-size:17px; }
+  .chao .duoi { display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:440px; margin:0 auto; width:100%; }
+  .cham-buoc { display:flex; gap:6px; } .cham-buoc i { width:6px; height:6px; border-radius:99px; background:#D6D6CF; transition:width .25s; } .cham-buoc i.chon { width:20px; background:var(--chu); }
+  .may-nho { width:220px; aspect-ratio:1.6; border-radius:22px; background:linear-gradient(160deg,#2B2B2E,#18181A); position:relative; box-shadow:0 30px 50px -28px rgba(0,0,0,.5); }
+  .may-nho .v { position:absolute; right:9.35%; width:10.3%; aspect-ratio:1; border-radius:50%; background:#0C0C0D; box-shadow:0 0 0 2px var(--m), 0 0 10px var(--m); }
+  .may-nho .v.l { --m:var(--listen); top:24.45%; } .may-nho .v.a { --m:var(--action); top:59.25%; }
+  .may-nho::after { content:""; position:absolute; right:calc(14.5% - 2px); top:47.5%; width:4px; height:5%; border-radius:2px; background:var(--led); box-shadow:0 0 6px var(--led); }
+  .may-nho .v.sang { animation:sang 1.2s ease-in-out infinite; }
+  .may-nho .c { position:absolute; left:10%; bottom:13%; font:600 18px Lexend; color:#7C7C80; letter-spacing:-.04em; }
+  #vao[hidden] { display:none; }
+  .moi-action { border-color:#000; } .moi-action h3 { color:#000; } .moi-action p { color:var(--mo); }
+  .moi-action[hidden] { display:none; }
+  body { padding-bottom:calc(110px + env(safe-area-inset-bottom)); }
+  header { border-bottom:0; background:rgba(255,255,255,.92); padding:18px 20px 10px; padding-top:calc(18px + env(safe-area-inset-top)); }
+  .ten-app { font:600 30px "Be Vietnam Pro"; letter-spacing:-.03em; }
+  .nut-ho-so { margin-left:auto; width:46px; height:46px; border-radius:50%; border:0; background:#F2F2F2; display:grid; place-items:center; cursor:pointer; }
+  .nut-ho-so svg { width:24px; height:24px; }
+  .thanh-duoi { left:50%; right:auto; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); width:auto; gap:6px; padding:6px; border:0; border-radius:22px; background:#F2F2F2; box-shadow:0 10px 30px -12px rgba(0,0,0,.25); }
+  .thanh-duoi button { flex:none; width:64px; height:52px; border-radius:16px; padding:0; justify-content:center; color:#8A8A8A; }
+  .thanh-duoi button svg { width:26px; height:26px; }
+  .ghi-nhanh { position:fixed; right:18px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:7; width:58px; height:58px; border-radius:50%; border:0; background:#000; cursor:pointer; display:grid; place-items:center; box-shadow:0 10px 24px -8px rgba(0,0,0,.45); }
+  .ghi-nhanh i { width:22px; height:22px; border-radius:50%; background:var(--listen); box-shadow:0 0 0 4px rgba(59,107,255,.3); }
+  @media (min-width:900px) { .ghi-nhanh { bottom:28px; right:28px; } }
+  .cv-goi-y { font-size:14px; margin:-4px 0 14px; }
+  .viec { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; padding:12px 0; border-top:1px solid var(--ke); flex-wrap:wrap; }
+  .viec:first-child { border-top:0; padding-top:0; }
+  .viec-noi { flex:1; min-width:200px; display:grid; gap:3px; }
+  .viec-noi small { color:var(--mo); font-size:13px; }
+  .viec-noi q { font-size:13px; color:var(--mo); font-style:italic; border-left:2px solid var(--ke); padding-left:8px; }
+  .viec-loai { font-size:12px; color:var(--mo); }
+  .viec-nut { display:flex; gap:6px; flex-wrap:wrap; }
+  .thanh-duoi button.chon { background:#fff; color:#000; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  .dau-files { margin:6px 0 14px; }
+  details.viec-vua-nho summary { cursor:pointer; font-weight:600; } .moc-y { margin-left:6px; font-size:13px; white-space:nowrap; }
+  .viec-vua-nho ul { list-style:none; margin:8px 0 0; padding:0; } .viec-vua-nho li { display:grid; gap:2px; padding:10px 0; border-top:1px solid #EEE; } .viec-vua-nho li:first-child { border-top:0; } .viec-vua-nho li span { font-size:14px; color:#555; }
+  .tien-do { height:4px; background:#EEE; border-radius:99px; overflow:hidden; margin:8px 0 4px; } .tien-do i { display:block; height:100%; background:#000; border-radius:99px; transition:width .6s; }
+  .o-viec { display:flex; gap:8px; margin:6px 0 12px; } .o-viec input { flex:1; padding:14px 16px; border-radius:14px; font-size:16px; }
+  .viec-tre { color:#D92D20; font-weight:600; }
+  .viec-sap { color:#B98900; font-weight:600; }
+  #tab-cai [data-muc][data-an] { display:none !important; }
+  .o-mk { position:relative; } .o-mk input { width:100%; padding-right:64px; }
+  .hien-mk { position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:none; font:600 14px inherit; color:var(--mo); padding:8px; cursor:pointer; }
+  .chia-se-nhom { display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:14px; color:var(--mo); } .chia-se-nhom select { flex:1; }
+  .an-chi-xem .chi-chu { display:none; }
+  .nhom-o { border-top:1px solid #EFEFEF; padding:12px 0; } .nhom-o:first-child { border-top:0; padding-top:0; }
+  .nhom-o h4 { margin:0 0 4px; font-size:15px; } .nhom-o .mo { font-size:13px; }
+  .nhom-o .bg-nhom { display:block; width:100%; text-align:left; border:0; background:none; padding:6px 0; font:inherit; font-size:14px; cursor:pointer; color:#000; }
+  .la-web .ben-them, .la-web .chi-app, .la-web #tab-noi .hai-nut, .la-web .ghi-nhanh { display:none !important; }
+  .nghe-goc { border:0; background:#000; color:#fff; width:24px; height:24px; border-radius:50%; font-size:10px; margin-right:8px; cursor:pointer; vertical-align:middle; font-style:normal; }
+  .dau-files .chon-loc { min-width:0; } .dau-files .chon-loc select { max-width:100%; text-overflow:ellipsis; }
+  .dau-files .nut { flex:none; }
+  @media (max-width:520px) { .dau-files .chon-loc select { font-size:24px; } .an-dd { display:none; } }
+  .chon-loc select { appearance:none; -webkit-appearance:none; border:0; background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center / 18px; padding:0 30px 0 0; width:auto; font:600 34px "Be Vietnam Pro"; letter-spacing:-.03em; color:#000; cursor:pointer; }
+  .so-do { clear:both; overflow-x:auto; overscroll-behavior-x:contain; padding:4px 0 2px; }
+  .sd { position:relative; }
+  .ben { scrollbar-width:none; } .ben::-webkit-scrollbar { width:0; height:0; }
+  .ben:hover { scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--chu) 18%, transparent) transparent; }
+  .ben:hover::-webkit-scrollbar { width:6px; } .ben::-webkit-scrollbar-thumb { background:color-mix(in srgb, var(--chu) 18%, transparent); border-radius:99px; }
+  .ben-nhom-mo > summary { cursor:pointer; } .ben-nhom-mo > :not(summary) { animation:ben-mo .18s ease-out; }
+  @keyframes ben-mo { from { opacity:0; transform:translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .ben-nhom-mo > :not(summary) { animation:none; } }
+  .viet-lai { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin-top:6px; font-size:13px; }
+  .tin-soan { margin:6px 0 0; padding:10px 12px; border-left:3px solid var(--chu); background:var(--nen-phu, rgba(0,0,0,.04)); border-radius:0 10px 10px 0; font-size:14px; white-space:pre-wrap; }
+  .action-hd { padding:10px 14px; } .action-hd summary { cursor:pointer; font-weight:600; font-size:14px; } .action-hd ul { padding-left:18px; margin:6px 0; font-size:14px; } .action-hd p { font-size:14px; margin:6px 0; }
+  .bb > .the { background:none; border:0; border-top:1px solid var(--ke); border-radius:0; padding:22px 0; margin:0; }
+  .bb-phat { position:sticky; top:var(--cao-dau, 60px); z-index:3; background:var(--nen); padding:8px 0; margin-bottom:8px; } .bb-phat audio { width:100%; } .bb-phat select { width:auto; } #bb-tom-tat, #bb-loi-chep, #bb-so-do { scroll-margin-top:calc(var(--cao-dau, 60px) + var(--cao-phat, 130px)); } .bb-phat .hang-nut { margin:6px 0 0; gap:8px; align-items:center; }
+  .bb-nhay { font-size:14px; margin:0 0 14px; } .tim-chep { display:flex; gap:8px; align-items:center; margin:0 0 12px; } .tim-chep input { flex:1; min-width:0; } mark.tim { background:color-mix(in srgb, var(--action) 25%, transparent); color:inherit; } mark.tim.dang { background:color-mix(in srgb, var(--action) 55%, transparent); }
+  .bb-tom { font-size:19px; line-height:1.55; margin:8px 0 24px; max-width:68ch; }
+  .bb h3 { margin-bottom:10px; } .bb-y { padding-left:18px; margin:0; display:grid; gap:6px; max-width:68ch; }
+  .bb-mo > summary, .bb-cong-cu > summary { cursor:pointer; font-weight:600; }
+  .bb-viec { list-style:none; padding:0; margin:0; max-width:68ch; } .bb-viec li { display:flex; gap:12px; align-items:center; padding:10px 0; border-top:1px solid var(--ke); } .bb-viec li:first-child { border-top:0; padding-top:0; }
+  .bb-viec span { flex:1; min-width:0; } .bb-viec em { font-style:normal; color:var(--mo); margin-left:6px; } .bb-viec small { color:var(--mo); white-space:nowrap; }
+  .bb .chep-dep.gon::after { background:linear-gradient(transparent, var(--nen)); }
+  .dong-moc { display:grid; grid-template-columns:46px 1fr; gap:10px; margin:0 0 8px; } .dong-moc button { font-size:13px; text-align:left; font-variant-numeric:tabular-nums; align-self:start; padding-top:2px; } .dong-moc p { margin:0; }
+  .bb-cong-cu { border-top:1px solid var(--ke); padding:16px 0 4px; margin-top:6px; } .bb-cong-cu[open] > summary { margin-bottom:14px; }
+  .chep-dep { font-size:14.5px; line-height:1.6; } .chep-dep p { margin:0 0 8px; white-space:normal; }
+  .chep-dep .luot { padding:2px 0 2px 12px; border-left:3px solid var(--m); margin:0 0 8px; } .chep-dep .luot b { color:var(--m); font-size:13px; margin-right:6px; } .chep-dep .luot p { display:inline; margin:0; color:var(--chu); }
+  .chep-dep.gon { max-height:480px; overflow:hidden; position:relative; } .chep-dep.gon::after { content:""; position:absolute; left:0; right:0; bottom:0; height:60px; background:linear-gradient(transparent, var(--the)); }
+  .tb-ban-ghi { position:fixed; right:20px; bottom:20px; z-index:98; display:flex; align-items:center; gap:14px; width:min(380px, calc(100vw - 32px)); padding:14px 12px 14px 18px; border:1px solid var(--ke); border-radius:16px; background:var(--the); color:var(--chu); box-shadow:0 10px 32px rgba(0,0,0,.14); animation:tb-vao .35s ease-out both; transition:opacity .3s, transform .3s; }
+  .tb-ban-ghi > div { flex:1; min-width:0; } .tb-ban-ghi b { display:block; font-size:15px; } .tb-ban-ghi small { display:block; color:var(--mo); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tb-ban-ghi .nut { flex:none; } .tb-dong { border:0; background:none; color:var(--mo); font-size:20px; cursor:pointer; padding:0 4px; }
+  .tb-ban-ghi.di { opacity:0; transform:translateY(12px); }
+  .tb-xu-ly { bottom:80px; } .tb-xu-ly .tien-do { margin:8px 0 0; } .tb-xu-ly small { white-space:normal; }
+  @keyframes tb-vao { from { opacity:0; transform:translateY(16px); } }
+  @media (max-width:520px) { .tb-ban-ghi { right:16px; bottom:84px; } }
+  @media (prefers-reduced-motion: reduce) { .tb-ban-ghi { animation:none; } }
+  .pop-the { position:fixed; left:50%; top:20px; z-index:99; display:flex; align-items:center; gap:14px; padding:14px 20px 14px 16px; border-radius:18px; background:var(--chu); color:var(--nen); box-shadow:0 12px 40px rgba(0,0,0,.25); transform:translate(-50%,0); animation:pop-vao .45s cubic-bezier(.2,1.3,.4,1) both; transition:opacity .35s, transform .35s; width:max-content; max-width:calc(100vw - 32px); }
+  .pop-the svg { width:46px; height:20px; flex:none; } .pop-the b { display:block; font-size:15px; } .pop-the small { opacity:.75; font-size:13px; }
+  .pop-the.di { opacity:0; transform:translate(-50%,-16px); }
+  @keyframes pop-vao { from { opacity:0; transform:translate(-50%,-24px) scale(.94); } }
+  @media (prefers-reduced-motion: reduce) { .pop-the { animation:none; } }
+  .thanh-chon { position:sticky; top:8px; z-index:3; display:flex; align-items:center; gap:14px; padding:10px 14px; margin-bottom:10px; border:1px solid var(--chu); border-radius:14px; background:var(--the); font-size:14px; }
+  .thanh-chon span { margin-right:auto; font-weight:600; } .thanh-chon[hidden] { display:none; }
+  .o-tich { flex:none; width:22px; height:22px; border-radius:6px; border:1.5px solid var(--mo); margin-right:12px; display:grid; place-items:center; }
+  .o-tich.da { background:var(--chu); border-color:var(--chu); } .o-tich.da::after { content:""; width:6px; height:11px; border:solid var(--nen); border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg); }
+  .dan-y-chu { font:15px/1.8 inherit; font-family:inherit; white-space:pre-wrap; margin:4px 0 0; }
+  .hd-chinh { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:4px 0 12px; } .hd-chinh .nut { width:100%; }
+  @media (max-width:520px) { .hd-chinh { grid-template-columns:1fr; } }
+  .xuat { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .xuat > button { all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; gap:10px; padding:10px; border:1px solid var(--ke); border-radius:14px; background:var(--the); }
+  .xuat > button:hover { border-color:var(--chu); } .xuat > button:focus-visible { outline:2px solid var(--chu); outline-offset:2px; }
+  .xem { position:relative; display:flex; flex-direction:column; gap:5px; aspect-ratio:4 / 3; overflow:hidden; border-radius:8px; background:#fff; border:1px solid #e4e4e4; padding:12px 14px; color:#111; }
+  .xem b { font-size:11px; line-height:1.3; font-weight:700; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:3px; }
+  .xem em { font-style:normal; font-size:8.5px; font-weight:700; margin-top:4px; }
+  .xem i { display:block; height:4px; border-radius:2px; background:#dcdcdc; } .xem i.ngan { width:62%; }
+  .xem s { position:absolute; right:8px; bottom:8px; text-decoration:none; font-size:9px; font-weight:700; border:1.5px solid #111; border-radius:4px; padding:1px 5px; }
+  .xem-ppt { aspect-ratio:4 / 3; justify-content:center; }
+  .xem-ppt b { font-size:12.5px; } .o-ppt { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:4px; }
+  .o-ppt i { height:16px; border-radius:4px; background:#efefef; }
+  .ten-xuat { font-size:14px; font-weight:600; display:flex; flex-direction:column; } .ten-xuat small { font-weight:400; font-size:12.5px; color:var(--mo); }
+  @media (max-width:520px) { .xuat { gap:8px; } .xem { padding:8px 9px; } .xem b { font-size:9.5px; } }
+  .hd-phu { display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:center; margin:6px 0 4px; font-size:14px; } .hd-phu .nguy { color:#C2410C; }
+  .sd svg { position:absolute; left:0; top:0; overflow:visible; pointer-events:none; }
+  .sd path { fill:none; stroke-width:1.75; stroke-linecap:round; }
+  .sd-nut { position:absolute; left:0; top:0; width:max-content; line-height:1.4; overflow-wrap:anywhere; color:var(--chu); }
+  .sd-c0 { max-width:170px; padding:10px 14px; border-radius:14px; background:var(--chu); color:var(--nen); font-size:15px; font-weight:600; }
+  .sd-c1 { max-width:190px; padding:7px 12px; border-radius:10px; font-size:14px; font-weight:600; background:var(--the); border:1.5px solid var(--chu); }
+  .sd-c2, .sd-c3 { max-width:220px; padding:2px 2px 4px; font-size:14px; border-bottom:1.5px solid color-mix(in srgb, var(--chu) 45%, transparent); }
+  .sd-c3 { font-size:13px; color:var(--mo); border-bottom-width:1.5px; }
+  @media (max-width:520px) { .sd-c0 { max-width:130px; } .sd-c1 { max-width:150px; } .sd-c2, .sd-c3 { max-width:180px; } }
+  .ben-them { margin-left:auto; padding:0 6px; font-size:18px; line-height:1; } .tm-dang-xem { display:flex; gap:12px; align-items:baseline; margin:0 0 10px; } .tm-dang-xem[hidden] { display:none; } .ghi-menu { position:relative; }
+  .chon-loc select:focus { outline:none; } .chon-loc select:focus-visible { outline:2px solid #000; }
+  .o-tim { display:flex; align-items:center; gap:10px; background:#F2F2F2; border-radius:14px; padding:0 14px; margin-bottom:6px; }
+  .o-tim svg { width:20px; height:20px; color:#8A8A8A; flex:none; }
+  .o-tim input { border:0; background:transparent; padding:13px 0; outline:none; }
+  .dong-may { display:flex; align-items:center; gap:10px; padding:16px 0; border-bottom:1px solid var(--ke); font-size:14px; }
+  .dong-may svg { width:22px; height:22px; } .cham-may { width:8px; height:8px; border-radius:50%; background:#C4C4C4; }
+  .file { display:flex; align-items:center; gap:14px; padding:16px 0; border-bottom:1px solid var(--ke); cursor:pointer; }
+  .file .song-nho { width:30px; height:30px; flex:none; color:#555; }
+  .file .noi { flex:1; min-width:0; } .file b { display:block; font-weight:500; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .file .meta { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--mo); margin-top:3px; flex-wrap:wrap; }
+  .file .meta .vach { width:1px; height:12px; background:#C4C4C4; }
+  .file .tt { display:inline-flex; align-items:center; gap:5px; }
+  .file .tt i { width:14px; height:14px; border-radius:50%; border:1.5px solid currentColor; display:inline-grid; place-items:center; font-size:9px; font-style:normal; }
+  .file .tt.dang i { border-style:dotted; animation:xoay 2s linear infinite; } @keyframes xoay { to { transform:rotate(360deg); } }
+  .file .ba-cham { border:0; background:none; font-size:20px; letter-spacing:1px; color:#555; padding:4px 6px; cursor:pointer; }
+  .ds-chuc-nang { padding:4px 18px; }
+  .ds-chuc-nang button { width:100%; display:flex; align-items:center; gap:10px; background:none; border:0; border-bottom:1px solid var(--ke); padding:15px 0; font-size:16px; text-align:left; cursor:pointer; }
+  .ds-chuc-nang button:last-child { border-bottom:0; } .ds-chuc-nang span { flex:1; } .ds-chuc-nang b { font-weight:500; color:var(--mo); font-size:14px; }
+  .ds-chuc-nang button[hidden] { display:none; }
+  #khung { min-height:18vh; }
+  .nut-may { padding:14px 10px 12px; gap:8px; } .nut-may .vong { width:38px; height:38px; }
+  #song { height:24px; margin-bottom:6px; } #trang-thai { margin-bottom:6px; }
+  #tab-noi form.go { margin-bottom:8px; }
+  #tab-noi { padding-bottom:96px; }
+  #tab-noi .day-noi { position:sticky; bottom:calc(80px + env(safe-area-inset-bottom)); z-index:6; background:#fff; padding:10px 0 4px; margin-top:12px; }
+  #tab-noi .day-noi::after { content:""; position:absolute; left:0; right:0; top:100%; height:120px; background:#fff; }
+  html:not(.la-web) #tab-noi .day-noi .nut-may { padding:10px 8px; flex-direction:row; justify-content:center; } html:not(.la-web) #tab-noi .day-noi .nut-may span { display:none; }
+  html:not(.la-web) #tab-noi .day-noi .nut-may .vong { width:28px; height:28px; }
+  #tab-noi .day-noi form.go { margin-top:10px; }
+  body:has(#tab-noi.hien) .ghi-nhanh { display:none; }
+  .the[hidden] { display:none; }
+  .chon-model { position:relative; margin:6px 0 0; }
+  .hop-go { display:grid; grid-template-columns:1fr auto; grid-template-areas:"o o" "m g"; align-items:center; gap:0 8px; border:1px solid var(--ke); border-radius:20px; background:var(--nen); padding:4px 6px 6px 10px; margin-top:10px; transition:border-color .15s; }
+  .hop-go:focus-within { border-color:var(--chu); }
+  #tab-noi .day-noi .hop-go form.go #o-go { min-height:0; height:36px; width:100%; border:0; border-radius:0; background:none; padding:8px 2px 4px; }
+  #tab-noi .day-noi .hop-go form.go .gui-tron { width:32px; height:32px; min-width:0; min-height:0; padding:0; border-radius:50%; }
+  .hop-go form.go { display:contents; }
+  .hop-go form.go #o-go { grid-area:o; width:100%; border:0; background:none; border-radius:0; padding:8px 4px; font-size:16px; outline:none; box-shadow:none; min-width:0; }
+  .hop-go .chon-model { grid-area:m; margin:0; justify-self:start; }
+  .hop-go .chon-model #nut-model { border:0; background:none; white-space:nowrap; font-size:12px; gap:6px; padding:4px 8px 4px 2px; margin-left:0; }
+  .hop-go .chon-model #nut-model:hover, .hop-go .chon-model #nut-model[aria-expanded="true"] { background:var(--nen-phu); }
+  .hop-go .chon-model #nut-model .logo-muc { width:22px; height:10px; } .hop-go .chon-model #nut-model .logo-muc.rong { width:28px; }
+  .hop-go form.go .gui-tron { grid-area:g; width:36px; height:36px; min-width:0; min-height:0; padding:0; border-radius:50%; display:grid; place-items:center; } .hop-go .gui-tron svg { width:16px; height:16px; }
+  .chon-model #nut-model { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--chu); padding:6px 10px 6px 8px; border:1px solid var(--ke); border-radius:99px; background:var(--the); }
+  .chon-model #nut-model #muc-model { font-weight:500; color:var(--mo); margin-left:-2px; }
+  .chon-model #nut-model:hover { border-color:var(--chu); } .chon-model #nut-model svg:last-child { width:14px; height:14px; color:var(--mo); }
+  .logo-muc { width:30px; height:14px; flex:none; } .logo-muc.rong { width:38px; } .logo-muc * { transition:stroke .2s, fill .2s; }
+  .chon-model .ds-model [data-m] { display:grid; grid-template-columns:auto 1fr; column-gap:12px; align-items:center; } .chon-model .ds-model [data-m] .logo-muc { grid-row:span 2; width:34px; height:16px; } .chon-model .ds-model [data-m] .logo-muc.rong { width:43px; margin-right:-9px; }
+  .chon-model .ds-model { top:auto; bottom:40px; }
+  #nut-model { display:inline-flex; align-items:center; gap:6px; border:0; background:none; font:600 17px "Be Vietnam Pro"; padding:8px 10px; margin-left:-10px; border-radius:12px; cursor:pointer; color:#000; }
+  #nut-model:hover, #nut-model[aria-expanded="true"] { background:#F2F2F2; } #nut-model svg { width:16px; height:16px; color:var(--mo); }
+  .ds-model { position:absolute; z-index:20; top:44px; left:-10px; width:min(340px, calc(100vw - 32px)); background:#fff; border:1px solid #EAEAEA; border-radius:16px; padding:6px; box-shadow:0 16px 40px -16px rgba(0,0,0,.25); }
+  .ds-model > * { display:grid; gap:2px; width:100%; text-align:left; border:0; background:none; padding:10px 12px; border-radius:10px; cursor:pointer; color:#000; text-decoration:none; font:inherit; }
+  .ds-model > *:hover { background:#F4F4F4; } .vao-ma-google { display:grid; gap:10px; } .vao-ma-google[hidden] { display:none; } .vao-ma-google input { padding:12px 14px; border:1px solid var(--ke); border-radius:var(--bo-nho); font:500 16px/1.4 Inter, system-ui, sans-serif; letter-spacing:.04em; text-transform:uppercase; } .vao-ma-google input::placeholder { letter-spacing:0; text-transform:none; font-weight:400; } .vao-ma-google label { font-size:14px; font-weight:600; } .vao-ma-google .vmg-chua { font-size:14px; } .vao-ma-google a { color:inherit; text-underline-offset:3px; } .ds-model [hidden] { display:none !important; } .ds-model [data-m^="rieng"] { grid-template-columns:1fr; } .ai-khoa { margin-top:20px; padding-top:16px; border-top:1px solid #EFEFEF; } .ai-khoa h4 { margin:0 0 4px; } .ai-khoa .ai-dong input { flex:1; min-width:0; max-width:260px; padding:8px 10px; border:1px solid #E4E4E4; border-radius:10px; font:inherit; } .ds-model small { color:var(--mo); font-size:13px; }
+  .ds-model [aria-checked="true"] b::after { content:" ✓"; }
+  .hop-go .hang-duoi { grid-area:m; display:flex; align-items:center; gap:8px; min-width:0; flex-wrap:wrap; }
+  .phan-doan { display:inline-grid; grid-auto-flow:column; border:1px solid var(--ke); border-radius:99px; padding:2px; gap:2px; background:var(--nen); }
+  .phan-doan button { border:0; background:none; color:var(--mo); font:500 12px "Be Vietnam Pro", system-ui, sans-serif; padding:6px 11px; min-height:30px; border-radius:99px; cursor:pointer; white-space:nowrap; }
+  .phan-doan button:hover { color:var(--chu); }
+  .phan-doan button[aria-checked="true"] { background:var(--nut-nen); color:var(--nut-chu); font-weight:600; }
+  .phan-doan button:focus-visible { outline:2px solid var(--chu); outline-offset:2px; }
+  .phan-doan button[aria-disabled="true"] { opacity:.45; cursor:default; }
+  .dung-ai-rieng { font-size:12px; }
+  .dong-chu { font-size:12px; color:var(--mo); margin:6px 4px 0; min-height:18px; } .dong-chu b { color:var(--chu); font-weight:600; }
+  @media (max-width:420px) { .phan-doan button { padding:6px 9px; } }
+  #cv-ds, #ds-ghi, #tab-chi-tiet, #khung, #ds-hua, #viec-vua-nho, #o-sua { overflow-wrap:anywhere; }
+  .menu-chon { display:block; margin-left:0; } .menu-chon > summary.o-chon { display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; padding:10px 12px; border:1px solid var(--ke); border-radius:10px; font:inherit; color:inherit; cursor:pointer; } .menu-chon > summary.o-chon span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .menu-chon .bb-menu-ds { left:0; right:auto; width:min(320px, calc(100vw - 32px)); max-height:50vh; overflow:auto; } .ngay-gio > details.menu-chon:last-of-type .bb-menu-ds { left:auto; right:0; width:min(200px, calc(100vw - 32px)); } .o-gio .menu-chon { max-width:140px; }
+  .dau-files .loc-menu { margin-left:0; min-width:0; } .dau-files .loc-menu summary { display:inline-flex; align-items:center; gap:6px; max-width:52vw; } .dau-files .loc-menu #loc-ten { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .dau-files .loc-menu .bb-menu-ds { left:0; right:auto; width:min(300px, calc(100vw - 140px)); min-width:0; max-height:60vh; overflow:auto; }
+  .ds-model a { border-top:1px solid #EFEFEF; border-radius:0 0 10px 10px; margin-top:4px; }
+  .ben-hd { display:flex; align-items:center; gap:10px; border:0; background:none; text-align:left; padding:8px; border-radius:8px; font:inherit; font-size:15px; color:#222; cursor:pointer; }
+  .hd-san { display:grid; margin:6px 0 0 36px; border-top:1px solid var(--ke); } .hd-san button { text-align:left; background:none; border:0; border-bottom:1px solid var(--ke); padding:12px 2px; font:inherit; font-size:15px; color:var(--chu); cursor:pointer; } .hd-san button:hover { color:var(--listen); }
+  .hd-goi-y[hidden] { display:none; }
+  .pd .pd-dau, .pd .pd-ds, .pd .pd-giua { padding-left:max(18px, calc((100% - 760px) / 2)); padding-right:max(18px, calc((100% - 760px) / 2)); }
+  .pd { overflow-x:hidden; box-sizing:border-box; } .pd-ds:empty { justify-content:center; align-items:center; text-align:center; } .pd-ds:empty::before { margin:0 auto; }
+  .hd-huy { flex:none; width:40px; height:40px; border-radius:50%; background:#1C1C1E; display:grid; place-items:center; box-shadow:none; } .hd-huy { background:none !important; }
+  .hd-huy.nho { width:32px; height:32px; } .hd-huy .hd-logo { width:22px; height:10px; } .hd-huy.nho .hd-logo { width:18px; height:8px; }
+  .hd-ten { flex:1; min-width:0; display:grid; } .hd-ten small { color:var(--mo); font-size:13px; }
+  .hd-dong svg { width:18px; height:18px; display:block; }
+  .hd-hang { display:flex; gap:8px; align-items:flex-end; max-width:94%; } .hd-hang .hd-huy { width:28px; height:28px; } .hd-hang .hd-logo { width:16px; height:7px; }
+  .ben-hd:hover { background:#F0F0F0; }
+  .hd { position:fixed; z-index:40; inset:auto 0 0 0; max-height:88dvh; display:flex; flex-direction:column; background:#fff; border-radius:18px 18px 0 0; box-shadow:0 -20px 50px -20px rgba(0,0,0,.35); padding:16px 16px calc(12px + env(safe-area-inset-bottom)); animation:hd-len .22s ease-out; }
+  .hd[hidden] { display:none; }
+  .chep-dich { white-space:pre-wrap; font-size:15px; line-height:1.6; max-height:60vh; overflow:auto; margin-top:8px; }
+  .pd { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:var(--nen); color:var(--chu); }
+  .pd[open] { display:flex; flex-direction:column; }
+  .pd::backdrop { background:var(--nen); }
+  .pd-dau { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:calc(12px + env(safe-area-inset-top)) 18px 12px; border-bottom:1px solid var(--ke); }
+  .pd-dau h2 { margin:0; font-size:18px; }
+  .pd-ds:empty::before { content:attr(data-trong); color:var(--mo); font-size:15px; line-height:1.6; max-width:52ch; }
+  .pd-nua { flex:1; min-height:0; display:flex; }
+  .pd-ds { flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:14px; }
+  .pd-cau b { display:block; font-size:clamp(20px,4.6vw,30px); line-height:1.35; font-weight:600; }
+  .pd-cau small { display:block; font-size:15px; color:var(--mo); margin-top:4px; }
+  .pd-cau i { display:block; font-style:normal; font-size:12px; color:var(--mo); margin-bottom:2px; }
+  .pd-cau.kia { padding-left:12px; border-left:3px solid var(--action); }
+  .pd-cau.minh { padding-left:12px; border-left:3px solid var(--listen); }
+  .pd-cau.cho b { color:var(--mo); }
+  .pd-giua { padding:10px 16px calc(10px + env(safe-area-inset-bottom)); text-align:center; border-top:1px solid var(--ke); display:grid; gap:6px; }
+  #pd-ten-ban { font-size:13px; color:var(--mo); }
+  #pd-tt { font-size:14px; margin:0; min-height:1.3em; }
+  .pd-nut-hang { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  #pd-nut.dang { background:var(--do); border-color:var(--do); }
+  @keyframes hd-len { from { transform:translateY(24px); opacity:0; } }
+  @media (min-width:900px) { .hd { inset:16px 16px 16px auto; width:400px; max-height:none; border-radius:16px; border:1px solid var(--ke); } }
+  @media (prefers-reduced-motion:reduce) { .hd { animation:none; } }
+  .hd-dau { display:flex; align-items:center; gap:12px; padding-bottom:12px; margin-bottom:4px; border-bottom:1px solid var(--ke); }
+  .hd-dau h2 { font:600 17px/1.2 Lexend, "Be Vietnam Pro", sans-serif; letter-spacing:-.01em; margin:0; }
+  .hd-dong { border:0; background:#F2F2F2; border-radius:50%; width:36px; height:36px; display:grid; place-items:center; cursor:pointer; color:#333; }
+  .hd-dong:hover { background:#E8E8E8; }
+  .hd-khung { flex:1; overflow:auto; display:flex; flex-direction:column; gap:10px; padding:6px 0; min-height:120px; }
+  .hd-tin { max-width:92%; padding:10px 14px; border-radius:16px; font-size:15px; line-height:1.55; white-space:pre-line; }
+  .hd-tin.toi { align-self:flex-end; background:#000; color:#fff; border-bottom-right-radius:6px; }
+  .hd-tin.bot { align-self:flex-start; background:#F3F3F1; border-bottom-left-radius:6px; }
+  .hd-tin .nut { margin-top:10px; }
+  .hd-goi-y { display:flex; gap:6px; padding:8px 0; overflow-x:auto; scrollbar-width:none; } .hd-goi-y::-webkit-scrollbar { display:none; }
+  .hd-goi-y button { flex:none; white-space:nowrap; border:1px solid var(--ke); background:#fff; border-radius:99px; padding:7px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  .hd-goi-y button:hover { border-color:#000; }
+  .hd-go { display:flex; gap:8px; } .hd-go input { flex:1; min-width:0; }
+  html:not(.nang-cao) [data-tang="nang-cao"] { display:none !important; }
+  .nut-menu { display:none; }
+  @media (max-width:899px) {
+    .nut-menu { display:grid; place-items:center; width:40px; height:40px; margin-left:-8px; border:0; background:none; border-radius:10px; color:#000; cursor:pointer; }
+    .nut-menu svg { width:24px; height:24px; } .nut-menu:active { background:#F0F0F0; }
+    header .ten-app { margin-right:auto; }
+    .thanh-duoi { display:none !important; }
+    body { padding-bottom:env(safe-area-inset-bottom); }
+    #tab-noi { padding-bottom:12px; }
+    #tab-noi .day-noi { bottom:env(safe-area-inset-bottom); padding-bottom:10px; }
+    #tab-noi .day-noi::after { display:none; }
+    .ghi-nhanh { bottom:calc(20px + env(safe-area-inset-bottom)); }
+    html.mo-ben .ben { display:flex; flex-direction:column; position:fixed; z-index:30; inset:0 auto 0 0; width:min(300px, 86vw); padding:calc(18px + env(safe-area-inset-top)) 14px 14px; background:#FAFAFA; overflow:auto; box-shadow:12px 0 40px -20px rgba(0,0,0,.35); animation:ben-vao .2s ease-out; }
+    .man-ben { position:fixed; inset:0; z-index:29; background:rgba(0,0,0,.28); }
+    .ben .ben-logo { font:600 24px Lexend, sans-serif; letter-spacing:-.04em; margin:0 8px 18px; }
+    .ben .ben-them { margin-bottom:14px; } .ben .ben-menu { margin-top:6px; background:#fff; border:1px solid var(--ke); border-radius:12px; padding:6px; } .ben .ben-menu button { width:100%; text-align:left; background:none; border:0; padding:10px; border-radius:8px; }
+    .ben nav.ben-ds { display:flex; flex-direction:column; gap:2px; position:static; transform:none; background:none; border:0; padding:0; box-shadow:none; }
+    .ben .ben-ds button { display:flex; flex-direction:row; justify-content:flex-start; align-items:center; gap:12px; width:auto; height:auto; flex:none; background:none; border:0; padding:11px 10px; border-radius:10px; font:inherit; font-size:16px; color:#222; text-align:left; box-shadow:none; }
+    .ben .ben-bg summary { list-style:none; display:flex; align-items:center; padding:11px 10px; border-radius:10px; font-size:16px; color:#222; cursor:pointer; }
+    .ben .ben-bg summary::-webkit-details-marker { display:none; } .ben .ben-bg summary span { display:flex; align-items:center; gap:12px; flex:1; }
+    .ben .ben-bg summary span svg { width:20px; height:20px; flex:none; } .ben .ben-bg summary span b { margin-left:auto; font-weight:500; font-size:13px; color:var(--mo); }
+    .ben .ben-bg .mui { width:7px; height:7px; border-right:1.5px solid; border-bottom:1.5px solid; transform:rotate(-45deg); margin:0 4px 0 10px; } .ben .ben-bg[open] .mui { transform:rotate(45deg); }
+    .ben .ben-nhom { font-size:13px; color:var(--mo); margin:12px 10px 4px 42px; }
+    .ben .ben-ds button svg { width:20px; height:20px; flex:none; } .ben .ben-ds button b { margin-left:auto; font-weight:500; font-size:13px; color:var(--mo); }
+    .ben .ben-ds button.chon { background:#EAEAEA; font-weight:500; } .ben .ben-ds button.phu { padding-left:42px; font-size:15px; color:var(--mo); }
+    .ben .ben-goi { margin-top:auto; border-top:1px solid var(--ke); padding-top:8px; display:grid; }
+    .ben .ben-goi > button { border:0; background:none; text-align:left; padding:10px 8px; border-radius:8px; font:inherit; color:inherit; }
+    .ben .ben-tk { display:flex; align-items:center; gap:10px; } .ben .ben-tk i { width:32px; height:32px; border-radius:50%; background:#000; color:#fff; display:grid; place-items:center; font-style:normal; font-weight:600; }
+    .ben .ben-tk span { display:grid; min-width:0; } .ben .ben-goi-dung { display:grid; gap:5px; } .ben .ben-goi .thanh { display:block; height:5px; border-radius:99px; background:#EEE; overflow:hidden; } .ben .ben-goi .thanh i { display:block; height:100%; background:#000; }
+  }
+  @keyframes ben-vao { from { transform:translateX(-100%); } }
+  @media (prefers-reduced-motion:reduce) { html.mo-ben .ben { animation:none; } }
+  .ben, #tab-home .home-mau button span { display:block; }
+  .ben { display:none; }
+  @media (min-width:900px) {
+    body { padding:0 0 0 264px; }
+    header, .thanh-duoi { display:none; }
+    .ben { display:flex; flex-direction:column; position:fixed; inset:0 auto 0 0; width:264px; padding:22px 16px; border-right:1px solid var(--ke); background:#FAFAFA; overflow:auto; }
+    .ben-logo { font:600 24px Lexend, sans-serif; letter-spacing:-.04em; margin:0 8px 20px; }
+    .ben-them { position:relative; margin-bottom:18px; }
+    .ben-menu { position:absolute; left:0; right:0; top:calc(100% + 6px); background:#fff; border:1px solid var(--ke); border-radius:12px; padding:6px; box-shadow:0 12px 30px -12px rgba(0,0,0,.25); z-index:3; }
+    .ben-menu button { width:100%; display:flex; align-items:center; gap:10px; background:none; border:0; padding:10px; border-radius:8px; text-align:left; cursor:pointer; }
+    .ben-menu button:hover { background:#F2F2F2; }
+    .cham-l { width:10px; height:10px; border-radius:50%; background:var(--listen); box-shadow:0 0 8px var(--listen); }
+    .ben-them { z-index:10; }
+    .ben nav.ben-ds { z-index:auto; position:static; transform:none; display:flex; flex-direction:column; gap:2px; background:none; border:0; padding:0; box-shadow:none; backdrop-filter:none; }
+    .ben nav.ben-ds button { flex:none; flex-direction:row; justify-content:flex-start; width:auto; height:auto; font:inherit; }
+    .ben .ben-ds button { display:flex; align-items:center; gap:12px; background:none; border:0; padding:9px 10px; border-radius:10px; font-size:15px; color:#333; cursor:pointer; text-align:left; }
+    .ben .ben-ds button svg { width:20px; height:20px; flex:none; }
+    .ben .ben-ds button b { margin-left:auto; font-weight:500; font-size:13px; color:var(--mo); }
+    .ben .ben-ds button.phu { padding-left:42px; font-size:14px; color:var(--mo); }
+    .ben .ben-ds button:hover { background:#F0F0F0; } .ben .ben-ds button.chon { background:#EAEAEA; color:#000; font-weight:500; }
+    .ben-ds button[hidden] { display:none; }
+    .ben-bg summary { list-style:none; display:flex; align-items:center; justify-content:space-between; padding:9px 10px; border-radius:10px; cursor:pointer; font-size:15px; color:#333; }
+  .ben-bg summary::-webkit-details-marker { display:none; }
+  .ben-bg summary span { display:flex; align-items:center; gap:12px; flex:1; }
+  .ben-bg summary span svg { width:20px; height:20px; }
+  .ben-bg summary span b { margin-left:auto; font-weight:500; font-size:13px; color:var(--mo); }
+  .ben-bg summary:hover { background:#EFEFEF; }
+  .ben-bg .mui { width:7px; height:7px; border-right:1.5px solid; border-bottom:1.5px solid; transform:rotate(-45deg); margin:0 4px 0 10px; transition:transform .15s; }
+  .ben-bg[open] .mui { transform:rotate(45deg); }
+  .ben-bg .ben-nhom { margin:12px 10px 4px 42px; font-size:12px; font-weight:600; color:var(--mo); }
+  .ben-nhom { font-size:13px; color:var(--mo); margin:22px 10px 6px; }
+    .ben-goi { margin-top:auto; border-top:1px solid var(--ke); padding-top:8px; display:grid; gap:0; }
+    .ben-goi > button { border:0; background:none; text-align:left; cursor:pointer; border-radius:8px; padding:8px; font:inherit; color:inherit; }
+    .ben-goi > button:hover { background:#F4F4F4; }
+    .ben-tk { display:flex; align-items:center; gap:10px; }
+    .ben-tk i { width:32px; height:32px; border-radius:50%; background:#000; color:#fff; display:grid; place-items:center; font-style:normal; font-weight:600; flex:none; }
+    .ben-tk span { display:grid; min-width:0; flex:1; } .ben-tk span b, .ben-tk span small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .ben-tk em { font-style:normal; color:var(--mo); }
+    .ben-goi-dung { display:grid; gap:5px; padding-top:4px !important; }
+    .ben-goi-dung span { font-weight:500 !important; font-size:13px !important; }
+    .ben-goi span { font-weight:600; font-size:14px; } .ben-goi small { color:var(--mo); font-size:12px; }
+    .ben-goi .thanh { display:block; height:5px; border-radius:99px; background:#EEE; overflow:hidden; } .ben-goi .thanh i { display:block; height:100%; background:#000; }
+    main { max-width:900px; padding:40px 48px; }
+    #tab-noi #khung { min-height:38vh; }
+    #tab-noi .hai-nut { max-width:520px; margin:0 auto; }
+    #tab-noi .hop-go { max-width:720px; margin:18px auto 0; padding:10px 10px 10px 16px; }
+    #tab-noi .hop-go form.go #o-go { padding:10px 4px; font-size:16px; }
+    #tab-noi #goi-y { justify-content:safe center; flex-wrap:wrap; overflow:visible; }
+    .dau-files .chon-loc select { font-size:30px; }
+    .ds-chuc-nang { display:none; }
+  }
+  .home-mau { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
+  .home-mau button { text-align:left; background:#fff; border:1px solid var(--ke); border-radius:12px; padding:14px; cursor:pointer; }
+  .home-mau button.chon { border-color:#000; box-shadow:inset 0 0 0 1px #000; }
+  .home-mau b { display:block; font-weight:600; margin-bottom:4px; } .home-mau span { font-size:13px; color:var(--mo); }
+  .buoc-pt { margin-top:14px; } .buoc-pt[hidden] { display:none; }
+  .buoc-pt ol { margin-left:18px; display:grid; gap:12px; font-size:14px; line-height:1.6; }
+  .buoc-pt .nut { margin:4px 0 0; } .buoc-pt code { background:#F2F2F2; padding:1px 6px; border-radius:6px; font-size:13px; }
+  .mua-ds { display:grid; gap:8px; } .mua-dong { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border:1px solid var(--ke); border-radius:12px; } .mua-dong b { display:block; } .mua-dong small { color:var(--mo); }
+  #o-mua { max-width:380px; width:calc(100% - 32px); border:0; border-radius:18px; padding:20px; } .mua-khung { display:grid; gap:10px; justify-items:center; text-align:center; } #mua-qr { width:240px; height:240px; max-width:100%; background:#fff; border-radius:12px; } .mua-tt { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; text-align:left; width:100%; margin:0; font-size:14px; } .mua-tt dt { color:var(--mo); } .mua-tt dd { margin:0; word-break:break-all; } .mua-trang-thai { font-weight:600; }
+</style>
+<link rel="stylesheet" href="mo-dau.css">
+<link rel="stylesheet" href="dien-thoai.css">
+<link rel="stylesheet" href="giao-dien.css">
+<link rel="stylesheet" href="muot.css">
+</head>
+<body>
+<div class="mo-dau" id="mo-dau" role="status" aria-label="Relic đang mở"><div class="mo-dau-giua"><svg viewBox="0 0 36 16" aria-hidden="true"><circle class="v l" cx="7" cy="8" r="5.5"/><rect class="vach" x="15" y="7" width="6" height="2" rx="1"/><circle class="v a" cx="29" cy="8" r="5.5"/></svg><span class="chu">relic.</span><span class="phu"></span></div></div>
+<script src="gsi-vua.js" defer></script>
+<script src="mo-dau.js"></script>
+<header>
+  <button class="nut-menu" id="nut-menu-app" aria-label="Mở menu" aria-expanded="false" aria-controls="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h16"/></svg></button>
+  <span class="ten-app" id="ten-app">Relic</span>
+  <button class="nut-ho-so" data-on-click="b1" aria-label="Hồ sơ và cài đặt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+</header>
+
+<div class="man-ben" id="man-ben" hidden></div>
+<aside class="ben" id="ben" aria-label="Điều hướng Relic">
+  <div class="ben-logo">relic. <svg class="mat-relic" viewBox="0 0 36 16" aria-hidden="true"><circle class="mr-l" cx="7" cy="8" r="5.5" fill="none" stroke="#3B6BFF" stroke-width="2.5"/><rect x="15" y="7" width="6" height="2" rx="1" fill="#2BD46B"/><circle class="mr-c" cx="29" cy="8" r="5.5" fill="none" stroke="#FF8A1F" stroke-width="2.5"/></svg></div>
+  <div class="ben-hai">
+    <button class="ben-nut hoi" data-goi="hoiMoi"><i class="icon-relic" data-icon="tin_nhan" aria-hidden="true"></i>Hỏi Relic</button>
+  </div>
+  <nav class="ben-ds">
+    <details class="ben-bg" id="ben-bg">
+      <summary><span data-on-click="b7"><i class="cham-ben icon-relic" data-icon="ban_ghi" aria-hidden="true"></i>Record <b id="ben-so-ghi"></b></span><button class="lk ben-them" type="button" data-goi="taoThuMuc" aria-label="Thư mục mới" title="Thư mục mới">+</button><i class="mui" aria-hidden="true"></i></summary>
+      <nav class="ben-ds" id="ben-thu-muc"></nav>
+    </details>
+    <nav class="ben-ds"><button type="button" data-goi="moAction" data-a0="viec"><i class="cham-ben icon-relic" data-icon="trang_chu" aria-hidden="true"></i>Action <b id="ben-so-hua"></b></button></nav>
+  </nav>
+  <div class="ben-gan" id="ben-gan" aria-label="Gần đây"></div>
+  <nav class="ben-ds" id="ben-rac" hidden><button type="button" class="phu" data-goi="moThungRac"><i class="cham-ben icon-relic" data-icon="thung_rac" aria-hidden="true"></i>Thùng rác<b id="ben-so-rac"></b></button></nav>
+  <div class="ben-goi">
+    <button class="ben-the" id="ben-the" data-goi="theBen"><i aria-hidden="true"></i><span>Relic Card · chưa kết nối</span></button>
+    <button class="ben-tk" data-on-click="b1" title="Hồ sơ và cài đặt"><i id="ben-tk-chu">R</i><span><b id="ben-tk-ten">Hồ sơ</b><small id="ben-tk-email"></small></span><em aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></em></button>
+    <button class="ben-goi-dung" data-on-click="b9" title="Trung tâm gói"><span id="ben-goi-ten">Gói</span><i class="thanh"><i id="ben-goi-thanh"></i></i><small id="ben-goi-con"></small><i class="thanh"><i id="ben-credit-thanh"></i></i><small id="ben-credit"></small></button>
+  </div>
+</aside>
+<div class="hd" id="hd" role="dialog" aria-modal="true" aria-labelledby="hd-tieu" hidden>
+  <div class="hd-dau"><span class="hd-huy"><svg class="hd-logo" viewBox="0 0 36 16" aria-hidden="true"><circle cx="7" cy="8" r="5.5" fill="none" stroke="#3B6BFF" stroke-width="2.5"/><rect x="15" y="7" width="6" height="2" rx="1" fill="#2BD46B"/><circle cx="29" cy="8" r="5.5" fill="none" stroke="#FF8A1F" stroke-width="2.5"/></svg></span><div class="hd-ten"><h2 id="hd-tieu">Relic</h2><small>Hướng dẫn sử dụng</small></div><button class="hd-dong" data-goi="dongHuongDan" aria-label="Đóng hướng dẫn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="hd-khung" id="hd-khung" aria-live="polite"></div>
+  <div class="hd-goi-y" id="hd-goi-y"></div>
+  <form class="hd-go" id="hd-go"><input id="hd-o" autocomplete="off" placeholder="Hỏi cách dùng Relic…" aria-label="Câu hỏi hướng dẫn"><button class="nut">Hỏi</button></form>
+</div>
+<main>
+  <div id="dai-xem-thu" hidden><span>Bản giới thiệu giao diện, chạy bằng dữ liệu mẫu.</span><span class="hang-nut" style="margin:0"><a class="nut phu nho" href="/may-relic">Xem máy Relic</a></span></div>
+  <div id="dai-tai" class="dai-xn" role="status" hidden><span id="dai-tai-chu"></span><button class="lk" id="dai-tai-nut" type="button" data-goi="thuTaiLai" hidden>Thử lại</button></div>
+  <div id="dai-xn" class="dai-xn" role="status" hidden><span id="dai-xn-chu"></span><button class="lk" id="dai-xn-nut" type="button" data-goi="guiLaiXacNhan" hidden>Gửi lại</button></div>
+  <div id="bang-nhac" hidden></div>
+  <div id="vao" hidden>
+    <header class="vao-dau"><a class="vao-dau-logo" href="/">relic.</a><a class="vao-ve" href="/">← Về trang giới thiệu</a><div class="vao-dau-phai"><a href="/ho-tro" target="_blank" rel="noopener">Hỗ trợ</a><button type="button" class="vao-ngon-ngu" data-goi="doiNgonNgu" data-khong-dich><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="vao-ngon-ngu-chu">English</span></button></div></header>
+    <div class="vao-khung">
+    <aside class="vao-ben">
+      <div class="vao-ben-chu">relic.</div>
+      <h2>Touch. Talk. Done.</h2>
+      <p>Relic chép lời, tóm tắt và gom việc cần làm từ mỗi lần bạn ghi âm.</p>
+      <ul class="vao-ba">
+        <li><i style="background:var(--listen)"></i><span><b>Record</b>Chép lời tiếng Việt, tách người nói.</span></li>
+        <li><i style="background:var(--action)"></i><span><b>Action</b>Việc, lịch hẹn, người cần nhắc, có câu gốc kèm theo.</span></li>
+      </ul>
+      <details class="vao-bm">
+        <summary>Relic bảo vệ dữ liệu của bạn thế nào</summary>
+        <ul>
+          <li>Chỉ chạy qua HTTPS, dữ liệu được mã hoá khi truyền.</li>
+          <li>Lời chép, biên bản, file âm thanh và ghi nhớ mã hoá AES-256, mỗi tài khoản một khoá riêng.</li>
+          <li>Mật khẩu băm PBKDF2, Relic không đọc được mật khẩu gốc.</li>
+          <li>Sai mật khẩu nhiều lần thì tạm khoá. Đổi mật khẩu thì các phiên khác bị thoát.</li>
+        </ul>
+        <a href="/chinh-sach-bao-mat#bao-mat" target="_blank" rel="noopener">Xem chính sách bảo mật</a>
+      </details>
+    </aside>
+    <div class="vao-hop">
+      <div class="vao-logo">relic.</div>
+      <div id="vao-v1">
+        <h1 class="vao-tieu">Vào Relic</h1>
+        <p class="mo vao-phu">Đăng nhập, hoặc tạo tài khoản bằng mã in trong hộp thẻ.</p>
+        <div class="vao-hang-nha" id="vao-nha" hidden>
+          <button type="button" class="nut vao-email-nut vao-nha-nut vao-apple" id="vao-apple" hidden data-goi="vaoApple" aria-label="Tiếp tục với Apple"><svg viewBox="0 0 24 24" aria-hidden="true" class="logo-apple"><path fill="currentColor" d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45z"/></svg><span>Apple</span></button>
+          <div class="vao-nha-nut vao-google-o" id="vao-google" hidden><span class="nut phu vao-email-nut" aria-hidden="true"><img src="/app/logo-google.svg" alt="" width="20" height="20"><span>Google</span></span><div id="nut-google" data-gsi-vua></div></div>
+        </div>
+        <p class="loi-form" id="v1-loi" role="alert"></p>
+        <button type="button" class="nut phu rong vao-email-nut" data-goi="moVaoEmail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Tiếp tục với email</button>
+        <button type="button" class="nut phu rong vao-email-nut" id="vao-co-ma" data-goi="moNhapMaDau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>Tôi có mã trong hộp</span></button>
+        <div class="vao-nhap-ma" id="vao-nhap-ma" hidden><label for="o-ma-dau">Mã in trong hộp</label><input id="o-ma-dau" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RELIC-XXXX-XXXX"><p class="mo" id="ma-dau-chu">Nhập mã rồi chọn Google hoặc email ở trên để tạo tài khoản.</p></div>
+        <button class="lk vao-xem-thu" data-on-click="b15">Xem thử, chưa cần tài khoản</button>
+      </div>
+      <form id="form-vao" autocomplete="on" novalidate hidden>
+        <h1 class="vao-tieu">Email và mật khẩu</h1>
+        <p class="mo">Chưa có tài khoản thì Relic tạo luôn với email này.</p>
+        <label for="vao-email">Email</label><input id="vao-email" type="email" autocomplete="email" placeholder="ten@gmail.com">
+        <p class="loi-form" id="loi-email" role="alert"></p>
+        <label for="vao-mk">Mật khẩu</label><div class="o-mk"><input id="vao-mk" type="password" autocomplete="current-password" placeholder="Ít nhất 8 ký tự"><button type="button" class="hien-mk" aria-label="Hiện mật khẩu" aria-pressed="false" data-on-click="b14">Hiện</button></div>
+        <p class="loi-form" id="loi-mk" role="alert"></p>
+        <div class="vao-quen-hang"><button type="button" class="lk" id="vao-quen" data-on-click="b16">Quên mật khẩu?</button></div>
+        <p class="loi-form" id="vao-loi" role="alert"></p>
+        <button class="nut rong" id="vao-nut">Tiếp tục</button>
+        <button type="button" class="lk vao-xem-thu" data-goi="veV1">Cách khác</button>
+      </form>
+      <form id="form-ma" class="vao-ma-google" novalidate hidden>
+        <h1 class="vao-tieu" id="ma-tieu">Mã in trong hộp</h1>
+        <p class="mo" id="ma-phu">Mỗi thẻ Relic có một mã, dùng một lần. Kích hoạt là được tặng Pro.</p>
+        <p class="mo" id="ma-tk">Tài khoản mới: <b id="ma-email" data-khong-dich></b></p>
+        <label for="o-kh">Mã thẻ</label>
+        <input id="o-kh" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RELIC-XXXX-XXXX" data-on-input="b18">
+        <p class="loi-form" id="loi-ma" role="alert"></p>
+        <div id="ma-mk-lai" hidden><label for="vao-mk-lai">Nhập lại mật khẩu</label><div class="o-mk"><input id="vao-mk-lai" type="password" autocomplete="new-password"><button type="button" class="hien-mk" aria-label="Hiện mật khẩu" aria-pressed="false" data-goi="hienMkLai" data-a0="$this">Hiện</button></div>
+        <p class="loi-form" id="loi-mk-lai" role="alert"></p></div>
+        <label class="vao-dy" id="ma-dy"><input type="checkbox" id="vao-dy"> <span>Tôi đồng ý với <a href="/dieu-khoan" target="_blank">Điều khoản</a> và <a href="/chinh-sach-bao-mat" target="_blank">Chính sách bảo vệ dữ liệu</a> của Relic.</span></label>
+        <p class="loi-form" id="loi-dy" role="alert"></p>
+        <p class="loi-form" id="ma-loi" role="alert"></p>
+        <button class="nut rong" id="ma-nut">Mở Relic</button>
+        <button type="button" class="nut phu rong" id="ma-huy" data-goi="huyMa">Dùng tài khoản khác</button>
+        <p class="mo vmg-chua" id="ma-chua"><a href="/may-relic" target="_blank" rel="noopener">Chưa có thẻ? Xem máy Relic</a> · <a href="#" data-goi="xemThu">Xem thử</a></p>
+      </form>
+      <div class="vao-chinh-sach"><a href="/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách bảo mật</a><a href="/dieu-khoan" target="_blank" rel="noopener">Điều khoản dịch vụ</a></div>
+    </div>
+    </div>
+    <footer class="vao-chan"><span>© 2026 Relic</span><div class="vao-chan-lk"><a href="/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách bảo mật</a><a href="/dieu-khoan" target="_blank" rel="noopener">Điều khoản dịch vụ</a><a href="/ho-tro" target="_blank" rel="noopener">Hỗ trợ</a></div></footer>
+  </div>
+
+  <section class="tab hien" id="tab-home" data-cv="viec">
+    <div class="cv-dau"><div><h2 class="tieu" id="home-ngay">Action</h2><p class="phu-de" id="home-dem"></p></div><button class="nut nho cv-them" data-goi="themTheoMuc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="cv-them-chu">Thêm việc</span></button><button class="nut phu nho cv-them-nhac" type="button" data-goi="moForm" data-a0="nhac">Thêm nhắc</button></div>
+    <div class="the bat-dau" id="bat-dau" hidden></div>
+    <div class="cv-muc" role="tablist" aria-label="Công việc"><button role="tab" data-cv="viec" aria-selected="true">Đang mở<b id="cv-so-viec"></b></button><button role="tab" data-cv="xong" aria-selected="false">Đã xong</button><button role="tab" data-cv="nhom" aria-selected="false" data-tang="nang-cao">Nhóm<b id="cv-so-nhom"></b></button></div>
+    <div class="the viec-vua-nho cv-chi-viec" id="lenh-cho" hidden><h3>Lệnh chưa gửi (lúc mất mạng)</h3><ul id="ds-lenh-cho"></ul></div>
+    <div class="cv-chi-viec" id="cv-ds"></div>
+    <div class="cv-chi-nhom" id="cai-nhom">
+      <button class="lk" type="button" data-goi="chonMucCV" data-a0="viec">← Việc cần làm</button>
+      <p class="mo cv-nhom-gt">Bộ nhớ chung cho đội. Bạn chọn chia sẻ từng bản ghi, thành viên xem được và Hỏi Relic tìm được trong đó.</p>
+      <div id="ds-nhom"></div>
+      <div class="cv-nhom-moi"><input id="ten-nhom" placeholder="Tên nhóm mới, vd: Relic team" aria-label="Tên nhóm mới"><button class="nut" data-on-click="b62">Tạo nhóm</button></div>
+    </div>
+    <details class="the viec-vua-nho cv-chi-viec" id="viec-vua-nho" hidden><summary>Việc vừa nhờ Relic</summary><ul id="ds-vua-nho"></ul></details>
+  </section>
+  <section class="tab" id="tab-noi">
+    <div class="the moi-action" id="moi-action" hidden>
+      <h3>Gắn Relic vào nút Action</h3>
+      <p>Giữ nút bên hông iPhone, nói, Relic làm. Không cần mở app.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="nut nho" data-on-click="b22">Gắn vào nút Action</button><button class="nut phu nho" data-on-click="b23">Để sau</button></div>
+    </div>
+    <div id="khung"><div class="chao-giua" id="chao-dau"><svg class="mat-relic lon" viewBox="0 0 36 16" aria-hidden="true"><circle class="mr-l" cx="7" cy="8" r="5.5" fill="none" stroke="#3B6BFF" stroke-width="2.5"/><rect x="15" y="7" width="6" height="2" rx="1" fill="#2BD46B"/><circle class="mr-c" cx="29" cy="8" r="5.5" fill="none" stroke="#FF8A1F" stroke-width="2.5"/></svg><h2>Bạn đang nghĩ gì?</h2><p>Hỏi về các bản ghi, hoặc nhờ Relic làm: soạn mail, đặt nhắc, gợi ý. Ví dụ: "mai 9h nhắc mình gọi khách". <span class="chi-app">Ghi cuộc họp thì bấm nút trên thẻ Relic.</span></p><button class="lk" type="button" data-goi="moHuongDan" style="margin-top:8px">Mới dùng Relic? Xem hướng dẫn</button></div></div>
+    <div class="goi-y" id="goi-y">
+      <button data-on-click="b27">Mai 9h nhắc mình họp</button>
+      <button data-on-click="b27">Hôm nay mình có việc gì tới hạn?</button>
+      <button data-on-click="b27">Buổi họp gần nhất chốt những gì?</button>
+      <button data-on-click="b27">Soạn email xin dời lịch họp sang thứ 6</button>
+    </div>
+    <div id="trang-thai"></div>
+    <div class="day-noi">
+    <div class="het-cau-thanh" id="het-cau-thanh" hidden><span><b>Hết câu hỏi AI tuần này</b> · Làm mới 15h Chủ nhật</span><button type="button" class="nut phu nho" data-goi="moHetCau">Nạp thêm</button></div>
+    <div class="hop-go">
+    <form class="go" data-on-submit="b33">
+      <input name="chu" id="o-go" placeholder="Nhắn cho Relic…" autocomplete="off" aria-label="Nhắn cho Relic"><button class="nut gui-tron" id="nut-gui" aria-label="Gửi" title="Gửi"><svg class="gui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><svg class="dung" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg></button>
+    </form>
+    <div class="hang-duoi"><div class="phan-doan" role="radiogroup" aria-label="Mức trả lời" id="phan-doan"></div><button type="button" class="lk dung-ai-rieng" id="dung-ai-rieng" data-goi="moAIRieng">Dùng AI của bạn</button></div>
+    </div>
+    </div>
+    <p class="dong-chu" id="dong-che-do" role="status"></p>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-ghi">
+    <div class="the" id="ban-ghi-cho" hidden><h3>Bản ghi chưa gửi</h3><p class="mo">Bản lưu trên trình duyệt này. Nghe lại rồi gửi hoặc bỏ; Relic không tự gửi khi bạn mở lại app.</p><div id="ds-ban-ghi-cho"></div></div>
+    <div class="dau-files" style="display:flex;align-items:center;gap:10px">
+      <h2 class="tieu" style="margin:0">Record</h2>
+      <select id="loc-loai" data-on-change="b34" hidden aria-hidden="true" tabindex="-1">
+        <option value="">Tất cả bản ghi</option><option value="hop">Họp</option><option value="bai_giang">Bài giảng</option><option value="phong_van">Phỏng vấn</option><option value="gap_khach">Gặp khách</option><option value="khac">Khác</option>
+      </select>
+      <details class="bb-menu loc-menu" id="loc-menu"><summary class="nut phu nho" id="loc-nut" aria-haspopup="menu"><span id="loc-ten">Tất cả bản ghi</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ds-model bb-menu-ds" role="menu" id="loc-ds" aria-label="Lọc bản ghi"></div></details>
+      <button class="nut phu nho" style="margin-left:auto" id="nut-chon" data-goi="batChonBG">Chọn</button>
+      <details class="bb-menu ghi-menu"><summary class="nut phu nho" aria-label="Thêm">⋯</summary><div class="ds-model bb-menu-ds" role="menu"><button role="menuitem" data-on-click="b35" data-tang="nang-cao">Xuất danh sách</button><button role="menuitem" data-goi="moThungRac">Thùng rác<b class="so-rac"></b></button></div></details>
+    </div>
+    <div class="tien-do-the" id="tien-do-the" role="status" aria-live="polite" hidden><span></span><i aria-hidden="true"><b></b></i></div>
+    <div class="tm-dang-xem" id="tm-dang-xem" hidden><b id="tm-dang-xem-ten"></b><button class="lk" type="button" data-goi="doiTenThuMucDangXem">Đổi tên</button><button class="lk" type="button" data-goi="xoaThuMucDangXem">Xoá thư mục</button></div>
+    <label class="o-tim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="tim-file" type="search" placeholder="Tìm bản ghi" data-on-input="b37" aria-label="Tìm bản ghi"></label>
+    <div class="dong-may"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6"/></svg><i class="cham-may"></i><span>Chưa kết nối máy</span><span class="mo" style="margin-left:auto">Ghi bằng điện thoại</span></div>
+    <div class="thanh-chon" id="thanh-chon" hidden></div>
+    <div id="ds-ghi"></div>
+  </section>
+  <section class="tab" id="tab-chi-tiet"></section>
+
+
+  <section class="tab" id="tab-lich">
+    <button class="nut phu nho" data-goi="moTab" data-a0="home">‹ Action</button>
+    <h2 class="tieu" style="margin-top:14px">Xuất file</h2><p class="phu-de">Xuất danh sách việc ra file. Việc và lời nhắc nằm ở Công việc.</p>
+    <div class="hang-nut"><button class="nut phu" data-on-click="b39">⤓ Excel</button><button class="nut phu" data-on-click="b40">⤓ Việc từ bản ghi</button></div>
+    <div hidden><div id="ds-nhac"></div><div id="ds-hua"></div></div>
+  </section>
+
+  <section class="tab" id="tab-tien">
+    <button class="nut phu nho" data-on-click="b1">‹ Hồ sơ</button>
+    <h2 class="tieu" style="margin-top:14px">Tài chính</h2><p class="phu-de">Ghi chi tiêu bằng một câu: "trưa ăn bún 40k".</p>
+    <div class="the"><h3>Hôm nay còn được chi</h3><div style="font:600 30px 'Be Vietnam Pro';letter-spacing:-.02em" id="ngan-sach"></div><div class="mo" id="da-chi"></div></div>
+    <div class="the"><h3>Mục tiêu tiết kiệm</h3><div style="font:600 22px 'Be Vietnam Pro'" id="tiet-kiem"></div><div class="thanh" style="margin:10px 0 6px"><i id="thanh-tk"></i></div><div class="mo" id="con-thieu"></div></div>
+    <div class="hang-nut"><button class="nut" data-on-click="b44">+ Thêm thu chi</button><button class="nut phu" data-on-click="b45">Cài đặt tài chính</button><button class="nut phu" data-on-click="b46">⤓ Excel</button></div>
+    <div class="the"><h3>Giao dịch gần đây</h3><div id="ds-giao-dich"></div></div>
+    <div class="the"><h3>Theo nhóm</h3><pre id="theo-nhom"></pre></div>
+  </section>
+
+  <section class="tab" id="tab-mau">
+    <h2 class="tieu">Mẫu tóm tắt</h2><p class="phu-de">Chọn cách Relic viết biên bản cho bản ghi mới. Máy Relic và nút Record dùng chung mẫu này.</p>
+    <div class="chip-nhom" id="mau-nhom"></div>
+    <div class="mau-luoi" id="mau-luoi"></div>
+  </section>
+
+  <section class="tab" id="tab-goi">
+    <button class="nut phu nho" data-on-click="b1">‹ Hồ sơ</button>
+    <h2 class="tieu" style="margin-top:14px">Trung tâm gói</h2><p class="phu-de" id="goi-phu"></p>
+    <div class="the goi-chinh"><div><h3>Phút ghi âm còn lại</h3><div class="goi-so" id="goi-con"></div><div class="thanh"><i id="goi-thanh"></i></div><p class="mo" id="goi-lam-moi"></p><p class="mo" id="goi-luu-tru" style="font-size:13px;margin-top:6px"></p></div></div>
+    <div class="the goi-chinh"><div><h3>Câu hỏi AI tuần này</h3><div class="goi-so" id="credit-con"></div><div class="thanh"><i id="credit-thanh"></i></div><p class="mo" id="credit-lam-moi"></p><p class="mo" style="font-size:13px;margin-top:6px">Mỗi lần hỏi Relic, hỏi trong bản ghi, phân tích sâu hay dùng kỹ năng là 1 câu. Suy nghĩ kỹ tính riêng. Ghi âm, biên bản, lệnh nhắc nhanh và lời nhắc không tính. Hết thì tạm dừng tới 15h Chủ nhật, hoặc nạp thêm 50 câu (35.000đ).</p></div></div>
+    <div class="the" id="goi-mua"><h3>Mua thêm</h3><p class="mo" style="font-size:14px;margin:4px 0 10px">Hết phút hoặc lượt AI thì mua thêm, không cần đổi gói. Phút mua thêm dùng được 12 tháng, chỉ trừ khi đã hết phút của gói.</p><div class="mua-ds" id="mua-ds"></div><p class="mo" id="mua-con" style="font-size:14px;margin-top:8px"></p></div>
+    <div class="goi-tk"><div class="the"><h3>Ngày có ghi âm</h3><b id="tk-ngay"></b></div><div class="the"><h3>Bản ghi</h3><b id="tk-so"></b></div><div class="the"><h3>Tổng giờ</h3><b id="tk-gio"></b></div></div>
+    <div class="the"><h3>Đã dùng</h3><div id="goi-su-dung"></div></div>
+    <div class="the"><h3>Lịch sử 30 ngày</h3><div id="goi-lich-su"></div></div>
+    <div class="the"><h3>Các gói</h3><div class="goi-the" id="goi-bang"></div><p class="mo" style="margin-top:10px;font-size:14px">Muốn đổi gói, nhắn Relic qua Zalo hoặc trang Hỗ trợ.</p></div>
+  </section>
+
+  <section class="tab" id="tab-cai">
+    <h2 class="tieu">Hồ sơ</h2><p class="phu-de"><b id="ho-so-ten"></b> <span id="ho-so-email">Các chức năng và cài đặt của bạn.</span></p>
+    <div class="ds-ho-so" role="navigation" aria-label="Mục trong Hồ sơ">
+      <button type="button" data-chon="thong-tin"><i class="icon-relic" data-icon="ho_so" aria-hidden="true"></i><span>Thông tin</span><small id="hs-phu-tt"></small></button>
+      <button type="button" data-chon="may"><i class="icon-relic" data-icon="the_relic" aria-hidden="true"></i><span>Thẻ</span><small id="hs-phu-the"></small></button>
+      <button type="button" data-goi="moTab" data-a0="goi"><i class="icon-relic" data-icon="thong_ke" aria-hidden="true"></i><span>Gói</span><small id="hs-phu-goi"></small></button>
+      <button type="button" data-chon="thong-bao"><i class="icon-relic" data-icon="thong_bao" aria-hidden="true"></i><span>Thông báo</span><small id="hs-phu-tb"></small></button>
+      <button type="button" data-chon="noi-chuyen"><i class="icon-relic" data-icon="tin_nhan" aria-hidden="true"></i><span>Relic nói chuyện</span><small id="hs-phu-nc"></small></button>
+      <button type="button" data-chon="tri-nho"><i class="icon-relic" data-icon="bao_mat" aria-hidden="true"></i><span>Trí nhớ</span><small>Những gì Relic giữ về bạn, chỉ bạn thấy</small></button>
+      <button type="button" data-chon="lich"><i class="icon-relic" data-icon="lich" aria-hidden="true"></i><span>Lịch</span><small>Google Calendar, Apple Calendar</small></button>
+      <button type="button" data-chon="ai"><i class="icon-relic" data-icon="ket_noi_ai" aria-hidden="true"></i><span>Kết nối AI</span><small id="hs-phu-ai"></small></button>
+      <button type="button" data-chon="con-lam"><i class="icon-relic" aria-hidden="true"></i><span>Relic còn làm được</span><small>Những tính năng đang tắt, bật khi bạn cần</small></button>
+      <button type="button" data-chon="gop-y"><i class="icon-relic" data-icon="huong_dan" aria-hidden="true"></i><span>Trợ giúp</span><small>Hướng dẫn, góp ý</small></button>
+      <button type="button" class="dang-xuat" data-on-click="b72"><span>Đăng xuất</span></button>
+    </div>
+    <div class="ho-so-con" hidden><button type="button" class="lk ho-so-ve" data-goi="chonMuc" data-a0="">‹ Hồ sơ</button><h2 class="tieu" id="ho-so-muc-ten"></h2></div>
+    <div data-muc="thong-tin" class="the" id="the-xac-nhan" hidden><h3>Xác nhận email</h3><p class="mo" id="xn-chu">Mở thư Relic đã gửi (xem cả mục Spam) để nhận nhắc qua email.</p><button class="nut vien" type="button" data-goi="guiLaiXacNhan">Gửi lại</button></div>
+    <div data-muc="thong-tin" class="the" id="the-thong-tin"><h3>Thông tin của bạn</h3><div id="tt-noi-dung"></div><button class="nut vien" type="button" data-goi="moChonVaiTro">Sửa thông tin</button></div>
+    <div data-muc="thong-tin" class="the" id="the-gt"><h3>Mời bạn dùng Relic</h3>
+      <p class="mo" style="font-size:14px" id="gt-tt">Mỗi người bạn mời: cả hai được thêm 60 phút ghi âm mỗi tháng.</p>
+      <input id="gt-link" readonly style="width:100%;margin-top:10px" data-on-click="b47" aria-label="Link mời của bạn">
+      <button class="nut nho" style="margin-top:10px" data-on-click="b48">Gửi link mời</button>
+    </div>
+    <div data-muc="noi-chuyen" class="the"><h3>Mẫu tóm tắt</h3><p class="mo" style="font-size:14px;margin-bottom:10px">Chọn cách Relic viết biên bản cho từng loại cuộc ghi.</p><button class="nut vien" type="button" data-goi="moTab" data-a0="mau">Chọn mẫu</button></div>
+    <div data-muc="thong-bao" class="the"><h3>Nhắc qua đâu</h3>
+      <label class="cong-tac"><span>Thông báo trên máy này và các máy đã bật</span><input type="checkbox" id="kn-day" data-on-change="b53"></label>
+      <button class="nut phu nho" id="nut-bao" type="button" data-on-click="b43" style="margin:8px 0 6px">Bật thông báo trên máy này</button>
+      <label class="cong-tac" id="kn-email-dong"><span>Gửi email<small class="mo" id="kn-email-toi"></small></span><input type="checkbox" id="kn-email" data-on-change="b54"></label>
+      <p class="mo" style="font-size:13px" id="kn-email-chu"></p>
+      <label class="cong-tac"><span>Báo khi biên bản xong<small class="mo">(qua các kênh đã bật ở trên)</small></span><input type="checkbox" id="kn-xong" data-on-change="b74"></label>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--ke)"><b>Telegram</b>
+        <p class="mo" style="font-size:13px;margin:4px 0 8px" id="tg-tt">Nhận nhắc việc, biên bản, và nhắn lệnh cho Relic qua Telegram.</p>
+        <ol class="ai-buoc" id="tg-buoc">
+          <li><b>Bấm Mở Telegram</b><div class="hang-nut" style="margin:0"><button class="nut nho" id="tg-noi" data-goi="ketNoiTelegram">Mở Telegram</button><a class="nut vien nho" id="tg-link" target="_blank" rel="noopener" hidden>Mở lại link</a></div></li>
+          <li><b>Bấm Start trong Telegram</b><span class="mo">Telegram mở đúng bot Relic. Bấm nút Start (Bắt đầu) ở cuối màn hình, không cần gõ gì.</span></li>
+          <li><b>Quay lại đây</b><span class="mo" id="tg-xong">Relic tự nhận ra khi bạn đã kết nối.</span></li>
+        </ol>
+        <div class="hang-nut" style="margin:0"><button class="nut phu nho" id="tg-huy" data-goi="huyTelegram" hidden>Ngắt Telegram</button></div></div>
+    </div>
+    <div data-muc="noi-chuyen" class="the" data-tang="nang-cao"><h3>Record: từ điển riêng</h3><p class="mo" style="font-size:14px;margin-bottom:8px">Chữ bạn đã sửa trong bản ghi (Thay từ). Relic tự sửa cụm 2 chữ trở lên ở bản ghi sau.</p><div id="tu-dien"></div></div>
+    <div data-muc="thong-tin" class="the" data-tang="nang-cao"><h3>Nhóm và xuất file</h3><div class="hang-nut" style="margin:0"><button class="nut phu nho" type="button" data-goi="moChoNay" data-a0="cai:nhom">Nhóm</button><button class="nut phu nho" type="button" data-goi="moTab" data-a0="lich">Xuất file</button></div></div>
+    <div data-muc="thong-tin" class="the" id="the-tai-khoan" hidden><h3>Tài khoản</h3>
+      <p class="o">Cách đăng nhập</p><div class="cach-vao" id="cach-vao"></div>
+      <div class="hang-nut" style="margin:0"><button class="nut phu nho" id="nut-doi-mk" data-on-click="b55">Đổi mật khẩu</button><button class="nut phu nho" data-on-click="b56">Đăng xuất mọi thiết bị</button><button class="nut nguy nho" data-on-click="b57">Xoá tài khoản và dữ liệu</button></div>
+    </div>
+
+
+    <div data-muc="noi-chuyen" class="the"><h3>Relic nói chuyện thế nào</h3>
+      <label class="o" for="ai-ten">Relic gọi bạn là</label><input id="ai-ten" maxlength="40" placeholder="Tên bạn muốn Relic gọi">
+      <div data-tang="nang-cao">
+      <label class="o" for="ai-xung-ho">Xưng hô</label>
+      <select id="ai-xung-ho"><option value="relic_ban">Relic xưng "Relic", gọi "bạn"</option><option value="minh_ban">Relic xưng "mình", gọi "bạn"</option><option value="em_anh">Relic xưng "em", gọi "anh"</option><option value="em_chi">Relic xưng "em", gọi "chị"</option><option value="toi_ban">Relic xưng "tôi", gọi "bạn"</option></select>
+      <label class="o" for="ai-giong">Giọng văn</label>
+      <select id="ai-giong"><option value="than_thien">Thân thiện</option><option value="chuyen_nghiep">Chuyên nghiệp</option><option value="ngan_gon">Ngắn gọn, đi thẳng vào việc</option><option value="vui_ve">Vui vẻ</option></select>
+      <label class="o" for="ai-do-dai">Độ dài câu trả lời</label>
+      <select id="ai-do-dai"><option value="ngan">Rất ngắn</option><option value="vua">Vừa đủ</option><option value="chi_tiet">Chi tiết</option></select>
+      <label class="o" for="ai-ngon-ngu">Ngôn ngữ nghe, trả lời và tóm tắt</label>
+      <select id="ai-ngon-ngu"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="theo_nguoi_dung">Tự nhận (Việt, Anh, nói xen)</option></select>
+      </div>
+      <label class="o" for="ai-huong-dan">Hướng dẫn riêng cho Relic</label>
+      <textarea id="ai-huong-dan" rows="4" maxlength="800" placeholder="Ví dụ: Tôi là trưởng nhóm bán hàng. Tóm tắt luôn có mục 'Khách cần gì'. Gọi khách hàng bằng tên công ty."></textarea>
+      <p class="mo" style="margin-top:6px">Relic làm theo trong mọi câu trả lời và bản tóm tắt.</p>
+    </div>
+
+    <div data-muc="noi-chuyen" class="the"><h3>Ngôn ngữ</h3>
+      <select id="chon-ngon-ngu" aria-label="Ngôn ngữ / Language" data-khong-dich><option value="vi">Tiếng Việt</option><option value="en">English</option></select>
+    </div>
+    <div data-muc="thong-tin" class="the"><h3>Hiển thị</h3>
+      <label class="cong-tac"><span>Công cụ nâng cao<small>Từ điển riêng, người quen, xuất danh sách bản ghi, nhóm, tìm quanh đây</small></span><input type="checkbox" id="bat-nang-cao"></label>
+      <label class="cong-tac"><span>Gương mặt Relic<small>Logo nháy mắt, nhịp theo giọng khi nghe, sáng lên khi đang làm việc</small></span><input type="checkbox" id="bat-mat-relic"></label>
+    </div>
+    <div data-muc="thong-bao" class="the"><h3>Relic tự động làm</h3>
+      <label class="cong-tac"><span>Tự đặt nhắc việc<small>Khi bạn nhắc tới việc có giờ hẹn</small></span><input type="checkbox" id="td-nhac-viec"></label>
+      <label class="o" for="nhac-truoc">Báo trước giờ hẹn</label>
+      <div class="o-gio"><input id="nhac-truoc" type="number" min="0" max="1440" step="5" inputmode="numeric"><span>phút trước (0 là không báo trước)</span></div>
+      <label class="cong-tac"><span>Bản tin sáng<small>Nhắc và việc tới hạn hôm nay</small></span><input type="checkbox" id="bat-ban-tin"></label>
+      <div class="o-gio" id="dong-ban-tin"><input id="ban-tin-sang" type="time" value="07:00" aria-label="Giờ bản tin sáng"></div>
+      <label class="cong-tac"><span>Tóm tắt cuối ngày<small>Mỗi ngày, riêng Chủ nhật tóm tắt cả tuần</small></span><input type="checkbox" id="td-tom-tat"></label>
+      <div class="o-gio" id="dong-tom-tat"><input id="gio-tom-tat" type="time" value="20:00" aria-label="Giờ tóm tắt cuối ngày"></div>
+    </div>
+
+    <div data-muc="tri-nho" class="the"><h3>Relic nhớ về bạn</h3><p class="mo" style="font-size:14px;margin-bottom:8px">Điều Relic rút ra từ bản ghi để hiểu đúng ý bạn: bạn làm gì, hay gặp ai, chuyện gì đã qua. Chỉ tài khoản của bạn dùng.</p><div id="tn-nho"><p class="mo">Chưa có gì. Relic nhớ dần sau mỗi bản ghi.</p></div></div>
+    <div data-muc="tri-nho" class="the"><h3>Người quen</h3><p class="mo" style="font-size:14px;margin-bottom:8px">Người Relic đã nhận ra trong bản ghi, kèm cách xưng hô, để lần sau viết tên thống nhất. Relic không lưu giọng nói của ai.</p><div id="nguoi-quen"><p class="mo">Chưa có ai. Relic tự nhớ khi nhận ra tên người nói trong bản ghi.</p></div></div>
+    <div data-muc="tri-nho" class="the"><h3>Relic đã học</h3>
+      <p class="mo" style="font-size:14px">Mỗi lần bạn sửa Relic, Relic ghi lại một điều để lần sau hiểu ý bạn hơn. Chỉ dùng cho tài khoản của bạn.</p>
+      <div id="ds-bai-hoc" style="margin-top:8px"><p class="mo" style="font-size:13px">Chưa có gì. Relic sẽ học dần khi bạn sửa.</p></div>
+    </div>
+    <div data-muc="tri-nho" class="hang-nut"><button class="nut nguy nho" type="button" data-goi="xoaHetTriNho">Xoá hết</button></div>
+
+    <div data-muc="lich" class="the" id="the-lich-google"><h3>Google Calendar, Apple Calendar</h3>
+      <p style="font-size:14px;margin:4px 0 6px">Đưa việc của Relic vào lịch bạn đang dùng, khỏi phải mở Relic mới thấy.</p>
+      <ul class="mo" style="font-size:14px;padding-left:18px;margin:0 0 10px"><li>Việc có hạn và lời nhắc tự hiện trên Google Calendar (Apple, Outlook cũng được).</li><li>Thêm việc mới trong Relic, lịch tự cập nhật sau vài giờ.</li><li>Chỉ xem trên lịch. Sửa, xoá thì làm trong Relic.</li></ul>
+      <button class="nut phu nho" data-on-click="b58">Tạo link lịch</button>
+      <div id="link-lich" hidden style="margin-top:10px"><input id="link-lich-o" readonly style="width:100%" data-on-click="b47"><p class="mo" style="font-size:13px;margin-top:6px">Trên máy tính: mở Google Calendar → Lịch khác (+) → Từ URL → dán link. Link chỉ hiện một lần, giữ như mật khẩu; tạo link mới thì link cũ hết hiệu lực.</p><button class="nut phu nho" data-on-click="b59">Chép link</button> <a class="lk" target="_blank" id="link-lich-gg" style="font-size:14px">Mở Google Calendar</a> · <a class="lk" id="link-lich-apple" style="font-size:14px">Mở Apple Calendar</a></div>
+    </div>
+
+    <div data-muc="lich" class="the"><h3>Lịch tuần</h3><p class="mo" style="font-size:14px;margin-bottom:10px">Việc và lời nhắc trong tuần, xuất ra file khi cần.</p><button class="nut vien" type="button" data-on-click="b50">Xem lịch tuần</button></div>
+
+    <div data-muc="thong-tin" class="the" id="the-tim-quanh" hidden><h3>Tìm quanh đây</h3>
+      <label class="cong-tac"><span>Dùng Tìm quanh đây<small>Tắt sẵn. Bật lên thì khi bạn nhờ tìm quán, tiệm, Relic dùng vị trí của bạn (dữ liệu cá nhân nhạy cảm, làm tròn khoảng 100 m, không lưu) để tìm qua Google Maps. Bật là bạn đồng ý, tắt lúc nào cũng được.</small></span><input type="checkbox" id="ti-tim-quanh" data-on-change="tiTimQuanh"></label>
+    </div>
+    <div data-muc="thong-tin" class="the" id="the-tk-nhan" hidden><h3>Mã QR nhận tiền</h3>
+      <label class="cong-tac"><span>Dùng Mã QR nhận tiền<small>Tắt sẵn. Bật lên thì Relic lưu ngân hàng và số tài khoản của bạn (dữ liệu cá nhân nhạy cảm, được mã hoá) để tự tạo mã VietQR, không gửi cho bên nào khác. Relic không giữ tiền. Tắt là xoá.</small></span><input type="checkbox" id="ti-nhan-tien" data-on-change="tiNhanTien"></label>
+      <div id="tk-nhan-mo" hidden>
+      <p class="mo" style="font-size:14px;margin:4px 0 10px">Nói "tạo mã QR 500k tiền cà phê" là Relic hiện mã VietQR để người khác quét và chuyển vào tài khoản này. Relic chỉ tạo mã, không giữ tiền. Số tài khoản được mã hoá.</p>
+      <p id="tk-nhan-dang" hidden style="font-size:14px;margin:0 0 8px"></p>
+      <form id="form-tk-nhan"><label>Ngân hàng<select id="tkn-nh" required><option value="">Chọn ngân hàng</option><option value="VCB">Vietcombank</option><option value="BIDV">BIDV</option><option value="ICB">VietinBank</option><option value="VBA">Agribank</option><option value="MB">MB Bank</option><option value="TCB">Techcombank</option><option value="ACB">ACB</option><option value="VPB">VPBank</option><option value="TPB">TPBank</option><option value="STB">Sacombank</option><option value="HDB">HDBank</option><option value="VIB">VIB</option><option value="SHB">SHB</option><option value="EIB">Eximbank</option><option value="MSB">MSB</option><option value="OCB">OCB</option><option value="LPB">LPBank</option><option value="SEAB">SeABank</option><option value="NAB">Nam A Bank</option><option value="CAKE">Cake</option><option value="TIMO">Timo</option></select></label><label>Số tài khoản<input id="tkn-so" required inputmode="numeric" maxlength="24" autocomplete="off"></label><label>Tên chủ tài khoản<input id="tkn-ten" maxlength="50" autocomplete="off" placeholder="NGUYEN VAN A"></label><p id="tk-nhan-loi" class="mo" role="status"></p><div class="hang-nut"><button class="nut phu nho">Lưu tài khoản</button><button type="button" class="nut phu nho" id="tk-xoa" hidden data-goi="xoaTkNhan">Xoá</button></div></form>
+      </div>
+    </div>
+
+
+    <p id="luu-ai-kq" class="da-luu" role="status" aria-live="polite"></p>
+
+    <div data-muc="con-lam" class="the" id="the-con-lam"><h3>Relic còn làm được</h3><p class="mo" style="font-size:14px;margin-bottom:10px">Những tính năng tắt sẵn. Bật cái bạn cần, tắt lại lúc nào cũng được.</p><div id="con-lam-ds"></div></div>
+    <div data-muc="gop-y" class="the"><h3>Hướng dẫn sử dụng</h3><p class="mo" style="font-size:14px;margin-bottom:10px">Cách ghi, ra lệnh bằng thẻ, hỏi Relic và kết nối AI.</p><button class="nut vien" type="button" data-goi="moHuongDan">Mở hướng dẫn</button></div>
+    <div data-muc="gop-y" class="the" style="margin-top:12px" id="cai-gop-y"><h3>Góp ý cho Relic</h3>
+      <p class="mo" style="margin-bottom:10px">Bạn muốn Relic thêm hay bớt chức năng gì, hay gặp lỗi ở đâu? Đội Relic đọc từng góp ý và trả lời ngay tại đây.</p>
+      <select id="gy-loai" aria-label="Loại góp ý"><option value="them">Muốn thêm chức năng</option><option value="bot">Muốn bớt / đơn giản hơn</option><option value="loi">Báo lỗi</option><option value="khac">Khác</option></select>
+      <textarea id="gy-noi-dung" rows="3" placeholder="Ví dụ: muốn Relic nhắc qua Zalo" style="margin-top:8px;width:100%"></textarea>
+      <button class="nut" style="margin-top:8px" data-on-click="b61">Gửi góp ý</button>
+      <p class="mo" id="gy-kq" role="status" style="font-size:14px;margin-top:6px"></p>
+      <div id="ds-gop-y" style="margin-top:8px"></div>
+    </div>
+    <div data-muc="ai" class="the" id="cai-ai"><h3>Kết nối AI</h3>
+      <p class="mo" style="margin-bottom:14px">Dùng Relic ngay trong ChatGPT, Claude hay AI bạn đang dùng: hỏi về các buổi họp, việc và lời nhắc của bạn.</p>
+      <h4 class="ai-tieu">AI đang kết nối</h4>
+      <div id="ds-ai"></div>
+      <details class="ai-them" id="ai-them"><summary class="nut">Kết nối AI</summary>
+      <h4 class="ai-tieu">Quyền của AI</h4>
+      <div class="ai-quyen" role="radiogroup" aria-label="Quyền của AI">
+        <label><input type="radio" name="ai-quyen" value="doc" checked><span><b>Chỉ đọc</b><small>AI chỉ đọc bản ghi, việc và nhắc, không thêm gì.</small></span></label>
+        <label><input type="radio" name="ai-quyen" value="de_xuat"><span><b>Đọc và sắp xếp việc, nhắc</b><small>AI sửa việc, đặt hoặc dời nhắc, tóm tắt lại bản ghi khi bạn nhờ, có ghi tên AI và hoàn tác được 10 phút. Thêm việc, huỷ nhắc, đánh dấu xong và nhớ giùm thì chờ bạn xác nhận.</small></span></label>
+      </div>
+      <h4 class="ai-tieu">Mở AI của bạn</h4>
+      <div class="hang-nut" style="flex-wrap:wrap"><button class="nut phu nho" type="button" data-goi="moAICuaBan" data-a0="claude">Claude</button><button class="nut phu nho" type="button" data-goi="moAICuaBan" data-a0="chatgpt">ChatGPT</button><button class="nut phu nho" type="button" data-goi="moAICuaBan" data-a0="gemini">Gemini</button><button class="nut phu nho" type="button" data-goi="moAICuaBan" data-a0="grok">Grok</button><button class="nut phu nho" type="button" data-goi="moAICuaBan" data-a0="muse">Muse</button></div>
+      <p class="mo" style="margin-top:8px">Relic chép sẵn địa chỉ kết nối, và mở trang Kết nối nếu AI có trang đó. Dán địa chỉ vào phần Kết nối của AI, rồi đăng nhập Relic và bấm Cho phép.</p>
+      <div class="hang-nut"><input id="dc-mcp" readonly style="flex:1;min-width:0" data-goi="chonHet" data-a0="$this" aria-label="Địa chỉ kết nối"><button class="nut nho" type="button" data-goi="chepDiaChiMcp">Chép</button></div>
+      <small class="mo">ChatGPT cần gói trả phí và bật Developer mode. Gemini, Grok và Muse chỉ cho thêm kết nối tuỳ chỉnh ở một số gói và khu vực.</small>
+      <details class="ai-cach-khac"><summary>AI không hỗ trợ đăng nhập</summary>
+      <p class="mo" style="font-size:13px">Cách này kém an toàn hơn đăng nhập: ai có link là dùng được tới khi bạn ngắt. Chỉ dùng khi AI của bạn không có nút đăng nhập.</p>
+      <button class="nut" data-on-click="b63" style="margin-top:12px">Tạo link kết nối</button>
+      <div id="link-ai" hidden class="ai-link"><b>Link của bạn</b><input id="link-ai-o" readonly data-on-click="b47"><button class="nut phu nho" data-on-click="b64">Chép link</button>
+        <p class="mo">Link chỉ hiện một lần. Ai có link là đọc được Relic của bạn, nên chỉ dán vào AI không hỗ trợ đăng nhập.</p>
+        <ul id="link-ai-hd"></ul><div class="ai-thu"><b>Thử ngay sau khi kết nối</b>Dán câu này vào AI của bạn để thấy kết quả đầu tiên:<q id="ai-cau-thu"></q><button class="nut phu nho" data-goi="chepCauThu">Chép câu hỏi</button></div></div>
+      </details>
+      </details>
+      <div class="ai-khoa" id="ai-khoa" hidden><h4>Dùng API key của bạn</h4><p class="mo">Hỏi Relic bằng Claude hoặc GPT trên tài khoản API của bạn. Tiền model tính vào tài khoản đó, không trừ credit Relic. Key được mã hoá, Relic chỉ hiện 4 ký tự cuối.</p><div id="ds-khoa"></div></div>
+      <a class="lk" href="/ket-noi-ai#cach-noi" target="_blank" style="font-size:14px">Hướng dẫn kết nối</a>
+    </div>
+
+    <div data-muc="ai" class="the" style="margin-top:12px" id="cai-action" hidden><h3>Nút Action iPhone</h3>
+      <p class="mo" style="margin-bottom:10px">Giữ nút bên hông iPhone để nói với Relic mà không cần mở app. iPhone đời cũ dùng Chạm mặt lưng.</p>
+      <button class="nut rong" data-on-click="b22">Gắn vào nút Action</button>
+      <div id="buoc-action" class="buoc-pt" hidden>
+        <p class="mo" style="margin-bottom:10px">Tạo phím tắt Relic một lần (khoảng 2 phút):</p>
+        <ol>
+          <li>Mở app <b>Phím tắt</b>, bấm <b>+</b>. <button class="nut phu nho" data-on-click="b65">Mở app Phím tắt</button></li>
+          <li>Thêm tác vụ <b>Đọc chính tả văn bản</b>, ngôn ngữ <b>Tiếng Việt</b>.</li>
+          <li>Thêm <b>Lấy nội dung của URL</b>, dán địa chỉ: <button class="nut phu nho" data-on-click="b66">Sao chép địa chỉ</button><br>Bấm <b>Hiển thị thêm</b>: Phương thức <b>POST</b>, Nội dung yêu cầu <b>JSON</b>, thêm 2 trường văn bản:<br><code>text</code> = <i>Văn bản đã đọc chính tả</i><br><code>token</code> = mã Relic <button class="nut phu nho" data-on-click="b67">Sao chép mã</button></li>
+          <li>Thêm <b>Lấy giá trị từ điển</b>, khoá <code>reply</code>, rồi <b>Đọc văn bản</b>.</li>
+          <li>Đặt tên phím tắt là <b>Relic</b>.</li>
+          <li>Vào <b>Cài đặt → Nút Tác vụ → Phím tắt → Relic</b>. iPhone không có nút Action: <b>Cài đặt → Trợ năng → Cảm ứng → Chạm mặt lưng → Chạm hai lần → Relic</b>.</li>
+        </ol>
+        <p class="mo" style="margin-top:8px">Không chia sẻ phím tắt này cho người khác, vì trong đó có mã của bạn.</p>
+      </div>
+      <p class="mo" id="kq-action" style="margin-top:8px;min-height:1.2em"></p>
+    </div>
+    <div data-muc="thong-tin" class="the" id="the-nhat-ky"><h3>Nhật ký hoạt động</h3>
+      <p class="mo" style="margin-bottom:8px">Đăng nhập, AI nào đã đọc dữ liệu của bạn, kích hoạt máy.</p>
+      <label class="o" for="nk-ngay">Giữ nhật ký</label>
+      <select id="nk-ngay" data-on-change="b68"><option value="30">30 ngày</option><option value="90">90 ngày</option><option value="365">1 năm</option><option value="0">Không lưu</option></select>
+      <div id="ds-nhat-ky"><p class="mo" style="font-size:14px">Đang tải…</p></div>
+    </div>
+    <div data-muc="may" class="the"><h3>Máy relic.</h3>
+      <div id="ds-may"></div>
+      <div id="the-khong-noi" class="the-khong-noi" hidden><p id="the-khong-noi-chu"></p><button class="nut phu nho" data-goi="guiLinkMayTinh">Gửi link cho máy tính</button><p class="mo" id="the-khong-noi-kq" role="status"></p></div>
+      <button class="nut rong" id="nut-the" style="margin:8px 0 6px" data-on-click="b69">Kết nối thẻ Relic</button>
+      <button class="lk" id="nut-the-khac" style="margin:0 0 14px;font-size:13px" data-goi="ketNoiMay" data-a0="true">Chọn thẻ khác</button>
+      <button class="nut phu rong" id="nut-the-day" style="margin:0 0 8px" data-goi="layQuaDay">Lấy bản ghi qua dây cắm</button>
+      <p class="mo" id="the-day-chu" style="font-size:13px;margin:0 0 12px">Lần đầu: cắm thẻ vào máy tính, bấm nút trên rồi chọn thư mục <b>record</b> trên ổ của thẻ. Từ lần sau, mở Relic rồi cắm thẻ là bản ghi mới tự gửi lên. Chrome hỏi quyền thì chọn Cho phép mỗi lần truy cập.</p>
+      <p class="mo" id="kq-ket-noi" role="status" style="font-size:14px;margin:-6px 0 12px"></p>
+      <div id="duyet-the" hidden style="margin:0 0 12px"></div>
+      <div id="ds-file-the" class="ds-file-the" hidden></div>
+      <label class="cong-tac" style="margin:0 0 12px"><span>Bản ghi dài tự gửi lên, không hỏi<small class="mo">(lệnh ngắn luôn tự gửi)</small></span><input type="checkbox" id="the-tu-gui" data-goi-change="datTheTuGui" data-a0="$this"></label>
+      <button class="lk" id="nut-them-may" hidden data-goi="moThemMay" style="font-size:13px">Có thêm máy Relic khác? Thêm máy</button>
+      <div id="kh-may-them"><button class="nut phu" type="button" data-on-click="b70">Nhập mã máy trong hộp</button></div>
+      <p class="mo" id="kq-may" role="status" style="margin-top:8px;min-height:1.2em"></p>
+    </div>
+  </section>
+</main>
+<dialog id="o-mua" aria-labelledby="mua-tieu"><div class="mua-khung"><h3 id="mua-tieu"></h3><p class="mo" id="mua-gia"></p><img id="mua-qr" alt="Mã QR chuyển khoản" width="240" height="240"><dl class="mua-tt"><dt>Ngân hàng</dt><dd id="mua-nh"></dd><dt>Số tài khoản</dt><dd><span id="mua-stk"></span> <button type="button" class="nut vien nho" data-goi="chepMua" data-a0="mua-stk">Chép</button></dd><dt>Chủ tài khoản</dt><dd id="mua-chu"></dd><dt>Số tiền</dt><dd id="mua-tien"></dd><dt>Nội dung</dt><dd><b id="mua-nd"></b> <button type="button" class="nut vien nho" data-goi="chepMua" data-a0="mua-nd">Chép</button></dd></dl><p class="mua-trang-thai" id="mua-tt" role="status"></p><div class="hang-nut"><button type="button" class="nut" data-goi="dongMua">Đóng</button></div></div></dialog>
+<dialog id="o-thu-truoc" aria-labelledby="tt-tieu"><div class="tt-khung">
+  <div class="tt-dau"><h3 id="tt-tieu">Thử trước</h3><button type="button" class="tt-dong-nut" data-goi="dongThuTruoc" aria-label="Đóng">×</button></div>
+  <p class="mo tt-mo-ta" id="tt-mo-ta">Tập cho lần gặp tới dựa trên bản ghi này. Relic đóng vai đối phương (mô phỏng), bạn trả lời như thật.</p>
+  <form id="tt-buoc-1" data-goi-submit="batDauThuTruoc"><label class="vt-nhan" for="tt-muc-tieu">Lần gặp tới bạn muốn đạt điều gì?</label>
+    <div class="tt-o"><input id="tt-muc-tieu" maxlength="300" placeholder="Ví dụ: thương lượng đặt thử 100 máy" autocomplete="off"></div>
+    <button class="nut" type="submit">Bắt đầu tập</button></form>
+  <div id="tt-buoc-2" hidden>
+    <div id="tt-luot" aria-live="polite"></div>
+    <form class="tt-o" data-goi-submit="traLoiThuTruoc"><input id="tt-tra-loi" maxlength="600" placeholder="Bạn trả lời…" autocomplete="off"><button class="nut" type="submit">Gửi</button></form>
+    <div class="hang-nut"><button class="nut vien" type="button" data-goi="nhanXetThuTruoc">Xem nhận xét</button><button class="nut vien" type="button" data-goi="tapLaiThuTruoc">Tập lại</button><label class="tt-doc"><input type="checkbox" id="tt-doc-to"> Đọc to lời đối phương</label></div>
+    <div id="tt-nhan-xet" hidden></div>
+  </div></div></dialog>
+<dialog id="o-can-the" aria-labelledby="ct-tieu"><h3 id="ct-tieu">Cần thẻ Relic để dùng thật</h3><p class="mo">Bản mẫu chỉ để xem. Có thẻ thì nhập mã in trong hộp là dùng được ngay.</p><div class="hang-nut"><a class="nut phu" href="/may-relic">Xem máy Relic</a><button class="nut" type="button" data-on-click="b11">Có mã rồi, vào Relic</button></div></dialog>
+<dialog id="o-vai-tro" aria-labelledby="vt-tieu"><form data-goi-submit="luuVaiTro"><h3 id="vt-tieu">Thông tin của bạn</h3>
+  <label class="vt-nhan" for="vt-ten">Tên của bạn</label><input id="vt-ten" maxlength="60" autocomplete="name">
+  <label class="vt-nhan" for="vt-sdt">Số điện thoại <small>(không bắt buộc)</small></label><input id="vt-sdt" type="tel" maxlength="20" autocomplete="tel">
+  <p class="vt-nhan">Vai trò của bạn <small>(chọn một hoặc vài)</small></p><div class="chip-ds" id="vt-vai-tro"></div>
+  <p class="vt-nhan">Bạn hay dùng Relic khi</p><div class="chip-ds" id="vt-noi-dung"></div>
+  <div class="hang-nut"><button class="nut" type="submit">Lưu</button><button class="nut vien" type="button" id="vt-de-sau" data-goi="boQuaVaiTro">Để sau</button></div></form></dialog>
+<dialog id="o-het-cau" aria-labelledby="het-cau-tieu"><form method="dialog">
+  <div class="het-cau-dau"><h3 id="het-cau-tieu">Cần thêm câu hỏi AI?</h3><button class="lk" value="dong" aria-label="Đóng">✕</button></div>
+  <p id="het-cau-chu"></p>
+  <ul class="het-cau-ds"><li>Thêm 50 câu hỏi, dùng trong 30 ngày</li><li>Chỉ trừ khi đã hết câu của tuần</li><li>Ghi âm, biên bản và lời nhắc vẫn chạy bình thường</li><li>Chuyển khoản xong là cộng ngay</li></ul>
+  <button class="nut het-cau-mua" value="mua" id="het-cau-mua" autofocus>Nạp 50 câu · 35.000đ</button>
+  <button class="lk het-cau-doi" value="doi" id="het-cau-doi">Đợi đến 15h Chủ nhật</button>
+</form></dialog>
+<dialog id="o-con-lam" aria-labelledby="cl-tieu"><form method="dialog"><h3 id="cl-tieu">Cho Relic nhắc bạn đúng giờ?</h3><p class="mo">Relic chỉ gửi nhắc việc bạn đã đặt, không quảng cáo.</p><div class="hang-nut"><button class="nut" type="button" id="cl-bat">Bật thông báo</button><button class="nut phu" value="sau" id="cl-sau">Để sau</button></div><p class="mo" id="cl-tt" role="status"></p><h4 class="ai-tieu">Relic còn làm được</h4><div id="cl-ds"></div></form></dialog>
+<dialog id="o-hoi" aria-labelledby="o-hoi-chu"><form method="dialog"><p id="o-hoi-chu"></p><input id="o-hoi-o" maxlength="200" autocomplete="off" hidden aria-labelledby="o-hoi-chu" style="width:100%;margin:4px 0 12px"><div class="hang-nut"><button class="nut" value="co" id="o-hoi-co">Đồng ý</button><button class="nut phu" value="khong">Huỷ</button></div></form></dialog>
+<dialog id="o-sua" aria-labelledby="o-sua-tieu">
+  <form id="form-sua" method="dialog">
+    <h3 id="o-sua-tieu"></h3>
+    <div id="o-sua-truong"></div>
+    <p id="o-sua-loi" class="loi-form" role="alert"></p>
+    <div class="hang-nut"><button class="nut" value="luu" id="nut-luu">Lưu</button><button class="nut phu" value="huy" formnovalidate>Huỷ</button><button class="nut nguy" type="button" id="nut-xoa" hidden>Xoá</button></div>
+  </form>
+</dialog>
+
+<dialog id="o-nhap-cam-ket" aria-labelledby="nhap-ck-tieu">
+  <h3 id="nhap-ck-tieu">Soạn tin nhắc</h3>
+  <p class="mo">Bản nháp để bạn sửa và tự gửi. Relic không gửi tin này.</p>
+  <div id="nhap-ck-nguon" data-khong-dich></div>
+  <label class="o" for="nhap-ck-chu">Nội dung tin nhắn</label>
+  <textarea id="nhap-ck-chu" maxlength="6000" disabled></textarea>
+  <p id="nhap-ck-trang-thai" class="mo" role="status" aria-live="polite"></p>
+  <div class="hang-nut" style="margin-top:16px;margin-bottom:0">
+    <button class="nut" type="button" id="nhap-ck-chep" disabled>Sao chép nội dung</button>
+    <button class="nut phu" type="button" id="nhap-ck-dong">Đóng</button>
+  </div>
+</dialog>
+
+<nav class="thanh-duoi" aria-label="Chuyển màn hình">
+  <button data-tab="home" aria-label="Action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></button>
+  <button data-tab="ghi" aria-label="Record"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2.2h8A1.5 1.5 0 0 1 21 8.7V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/></svg></button>
+  <button data-tab="noi" aria-label="Hỏi Relic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-linecap="round" stroke-width="2.4"/></svg></button>
+  <button data-tab="cai" aria-label="Hồ sơ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button>
+</nav>
+
+<script src="en.js"></script>
+<script src="ngon-ngu.js"></script>
+<script src="du-lieu-mau.js"></script>
+<script src="may-gia-lap.js"></script>
+<script src="the-ble.js"></script>
+<script src="kho-ghi-am.js"></script>
+<script src="/anh/icon-relic.js"></script>
+<script src="/o-nhap.js"></script>
+<script src="app.js"></script>
+<script src="nhap-cam-ket.js"></script>
+<script src="dien-thoai.js"></script>
+<script src="trai-nghiem.js"></script>
+<script src="lich-google.js"></script>
+</body>
+</html>

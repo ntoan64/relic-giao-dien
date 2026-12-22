@@ -1,0 +1,23 @@
+.mo-dau { position:fixed; inset:0; z-index:100; display:grid; place-items:center; background:var(--nen, #fff);
+  transition:opacity .38s ease, visibility .38s; }
+.mo-dau.xong { opacity:0; visibility:hidden; pointer-events:none; }
+.mo-dau[hidden] { display:none; }
+.mo-dau-giua { display:grid; justify-items:center; gap:18px; }
+.mo-dau svg { width:112px; height:50px; overflow:visible; }
+.mo-dau .v { fill:none; stroke-width:2.5; stroke-linecap:round; stroke-dasharray:35; stroke-dashoffset:35; }
+.mo-dau .v.l { stroke:#3B6BFF; animation:md-ve .42s cubic-bezier(.6,0,.2,1) .05s forwards; }
+.mo-dau .v.a { stroke:#FF8A1F; animation:md-ve .42s cubic-bezier(.6,0,.2,1) .5s forwards; }
+.mo-dau .vach { fill:#2BD46B; transform-box:fill-box; transform-origin:center; transform:scaleX(0); animation:md-vach .28s ease-out .34s forwards; }
+.mo-dau .chu { font:600 30px/1 Lexend, 'Be Vietnam Pro', system-ui, sans-serif; letter-spacing:-.04em; color:var(--chu, #111);
+  opacity:0; transform:translateY(6px); animation:md-chu .4s ease-out .8s forwards; }
+.mo-dau .phu { font-size:13px; color:var(--mo, #6B7280); min-height:1em; opacity:0; animation:md-hien .3s ease-out 1s forwards; }
+@keyframes md-ve { to { stroke-dashoffset:0; } }
+@keyframes md-vach { to { transform:scaleX(1); } }
+@keyframes md-chu { to { opacity:1; transform:none; } }
+@keyframes md-hien { to { opacity:1; } }
+.mo-dau.nhanh .v, .mo-dau.nhanh .vach, .mo-dau.nhanh .chu, .mo-dau.nhanh .phu { animation:none; stroke-dashoffset:0; transform:none; opacity:1; }
+.mo-dau.nhanh svg { animation:md-nhip 1s ease-in-out infinite; }
+@keyframes md-nhip { 50% { transform:scale(.94); opacity:.75; } }
+@media (prefers-reduced-motion: reduce) {
+  .mo-dau .v, .mo-dau .vach, .mo-dau .chu, .mo-dau .phu, .mo-dau.nhanh svg { animation:none; stroke-dashoffset:0; transform:none; opacity:1; }
+}

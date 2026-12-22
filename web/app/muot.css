@@ -1,0 +1,59 @@
+html { -webkit-tap-highlight-color:transparent; }
+button, a, .file, [data-goi], [data-on-click], summary { touch-action:manipulation; }
+
+.nut, .nut-may, .ben-ds button, .ben-hd, .goi-y button, .hd-goi-y button, .thanh-duoi button, header button {
+  transition:transform .12s ease, background-color .15s ease, opacity .15s ease; }
+.nut:active:not(:disabled), .nut-may:active, .ben-ds button:active, .ben-hd:active,
+.goi-y button:active, .hd-goi-y button:active, header button:active { transform:scale(.97); }
+.file { transition:background-color .15s ease; }
+.file:active { background:var(--nen-phu, #F5F6F8); }
+
+#vao-nut:disabled { position:relative; color:transparent !important; }
+#vao-nut:disabled::after { content:""; position:absolute; inset:0; margin:auto; width:28px; height:6px;
+  background:radial-gradient(circle, currentColor 2.5px, transparent 3px) 0 50% / 11px 6px repeat-x;
+  color:var(--nut-chu, #fff); animation:cho-cham .9s steps(4) infinite; }
+@keyframes cho-cham { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 -10% 0 0); } }
+
+.tab.hien { animation:tab-vao .2s cubic-bezier(.2,.7,.2,1); }
+@keyframes tab-vao { from { opacity:0; transform:translateY(6px); } }
+
+#ds-ghi .file, #tab-home .the { content-visibility:auto; contain-intrinsic-size:auto 72px; }
+
+.ben, .hd-khung, #khung { overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+
+@media (max-width:899px) {
+  header, .thanh-duoi, .bc-nut { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  header { background:var(--the, #fff) !important; }
+  html.mo-ben .ben { will-change:transform; }
+  .man-ben { animation:man-hien .2s ease-out; }
+  @keyframes man-hien { from { opacity:0; } }
+}
+
+.viec.da-xong .viec-tick { transform:none; animation:nhun-tick var(--cd-vua) var(--cd-cong); }
+@keyframes nhun-tick { 50% { transform:scale(.9); } }
+#cv-ds .viec { transition:opacity var(--cd-vua) var(--cd-cong), max-height var(--cd-vua) var(--cd-cong), padding var(--cd-vua) var(--cd-cong); }
+#cv-ds .viec.da-xong { transition-delay:var(--cd-vua), 0s, 0s; }
+#cv-ds .viec.thu { max-height:0 !important; padding-block:0; opacity:0; overflow:hidden; border-bottom-width:0; transition-delay:0s; }
+
+.gui-tron > svg { grid-area:1 / 1; transition:opacity var(--cd-nhanh) var(--cd-cong), filter var(--cd-nhanh) var(--cd-cong); }
+.gui-tron .dung, .gui-tron.dang-cho .gui { opacity:0; filter:blur(2px); }
+.gui-tron.dang-cho .dung { opacity:1; filter:none; }
+.ben-the i { transition:background-color var(--cd-nhanh) var(--cd-cong), opacity var(--cd-nhanh) var(--cd-cong), filter var(--cd-nhanh) var(--cd-cong); }
+
+dialog:not(.pd):not(#relic-hoi-hop)::backdrop { background:rgb(0 0 0 / .3) !important; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+dialog[open]:not(.pd):not(#relic-hoi-hop)::backdrop { animation:nen-mo 150ms cubic-bezier(.2,.8,.2,1); }
+.bb-menu .bb-menu-ds { left:auto; }
+.bb-menu[open] .bb-menu-ds { z-index:7; }
+.bb-menu[open] > summary::before { content:""; position:fixed; inset:0; z-index:6; background:rgb(0 0 0 / .3); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); animation:nen-mo var(--cd-nhanh) var(--cd-cong); cursor:default; }
+.man-ben { background:rgb(0 0 0 / .3) !important; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); animation:nen-mo var(--cd-nhanh) var(--cd-cong); }
+@keyframes nen-mo { from { opacity:0; } }
+
+.ben-nut.hoi { grid-column:1 / -1; justify-content:flex-start; padding-left:37.5px; border:1.5px solid transparent; background:linear-gradient(var(--the), var(--the)) padding-box, var(--vien-hoi) border-box; color:var(--chu); }
+.ben-nut.hoi:hover, .ben-nut.hoi:focus-visible { border-width:2px; padding-block:9.5px; padding-left:37px; outline:0; }
+
+@media (max-width:899px) { .ben-nut.hoi { padding-left:35.5px; } .ben-nut.hoi:hover, .ben-nut.hoi:focus-visible { padding-left:35px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { transition-duration:0s !important; transition-delay:0s !important; animation-duration:0s !important; animation-delay:0s !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+  .tab.hien, .man-ben, #vao-nut:disabled::after { animation:none !important; }
+  .nut:active, .nut-may:active, .ben-ds button:active { transform:none; }
+}
